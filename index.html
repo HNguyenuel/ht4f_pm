@@ -480,8 +480,8 @@ const A={
  fold(s){s.open=false},
  coOpen(s){s.coOpen=true;log(s,'checkout_planner_expanded',N(`Shopper tapped Checkout safety net (${cands(s).show.length} needed items)`,`Người mua mở khay ở Thanh toán (${cands(s).show.length} món cần)`))},
  coFold(s){s.coOpen=false},
- dis(s){s.dismiss++;s.open=false;s.coOpen=false;log(s,'planner_dismissed',N(s.dismiss>=2?'Dismissed 2x → muted for 7 days':'Dismissed once (2x hides 7 days)',s.dismiss>=2?'Đóng 2 lần → ẩn 7 ngày':'Đóng 1 lần (2 lần ẩn 7 ngày)'))},
- save(s){s.savedLater=true;s.toast=N('Saved in cart for later — no pressure','Đã lưu mua sau — không hối thúc');log(s,'saved_for_later',N('Kept in cart without pressure','Giữ lại trong giỏ để mua sau'))},
+ dis(s){s.dismiss++;s.open=false;s.coOpen=false;s.toast=s.dismiss>=2?N('Free-ship Planner muted for 7 days','Đã ẩn Free-ship Planner trong 7 ngày'):N('Dismissed (1/2) · Tap once more to mute 7 days','Đã đóng (1/2) · Bấm thêm 1 lần để ẩn 7 ngày');log(s,'planner_dismissed',N(s.dismiss>=2?'Dismissed 2x → muted for 7 days':'Dismissed once (2x hides 7 days)',s.dismiss>=2?'Đóng 2 lần → ẩn 7 ngày':'Đóng 1 lần (2 lần ẩn 7 ngày)'))},
+ save(s){s.savedLater=true;s.open=false;const it=s.items.find(x=>x.id==='srm');if(it)it.sel=false;s.toast=N('Saved in cart for later — select anytime to buy','Đã lưu trong giỏ để mua sau — chọn lại bất cứ lúc nào');log(s,'saved_for_later',N('Unchecked item & kept safely in cart for later','Bỏ chọn tạm & giữ sản phẩm trong giỏ để mua sau'))},
  co(s){if(!calc(s).sub)return;s.scr='co';s.open=false;s.coOpen=false;s.toast=null;const c=calc(s);const r=cands(s);log(s,'checkout_started',N(`Total ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`Tổng ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`));if(s.planner&&!c.free&&r.show.length&&s.dismiss<2)log(s,'checkout_planner_view',N(`Checkout safety-net bar shown (${r.show.length} eligible items)`,`Hiện thanh dự phòng tại Thanh toán (${r.show.length} món)`))},
  place(s){const c=calc(s);s.placed={total:c.total,saved:c.saved,ship:c.ship,ratio:c.ratio,n:c.n};s.scr='done';log(s,'order_placed',N(`Completed ${v(c.total)} · Saved ${v(c.saved)}`,`Hoàn tất ${v(c.total)} · Tiết kiệm ${v(c.saved)}`))},
  back(s){s.scr=s.scr==='co'?'cart':'pdp';s.coOpen=false},
@@ -688,9 +688,13 @@ function plannerBox(s,ctx){
  if(!isOpen){
   return `<button class="card plan${H(s,lineKey)}" data-a="${openAct}" style="text-align:left;display:grid;gap:4px;width:100%;border-left:0;border-right:0;border-top:1px solid #FFD8CC;border-bottom:1px solid #FFD8CC;padding:9px 11px"><div class="row" style="width:100%"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><span class="sm or" style="font-weight:700;white-space:nowrap">${t(N(`See ${show.length}`,`Xem ${show.length}`))} ›</span></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</button>`;
  }
+ const disLab=s.dismiss===1?t(N('Mute for 7 days','Ẩn trong 7 ngày')):t(N('Not needed','Không cần nữa'));
+ const leftBtn=isCo
+  ? `<button class="lnk" data-a="coFold">${t(N(`Keep ${c.n} item · Pay ${v(c.ship)} ship`,`Giữ ${c.n} món · Trả ${v(c.ship)} ship`))}</button>`
+  : `<button class="lnk" data-a="save">${t(N('Save for later','Lưu mua sau'))}</button>`;
  return `<div class="card" style="display:grid;gap:6px;border-top:1.5px solid #FFD8CC;border-bottom:1px solid #EEE;background:#FFFBF9;${isCo?'':'max-height:252px;overflow-y:auto'}"><div style="display:grid;gap:3px"><div class="row"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><button class="lnk" data-a="${foldAct}" style="color:#EE4D2D;font-weight:600">${t(N('Hide','Ẩn'))}</button></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</div>`+
   show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,sugPrefix+x.id)}">${art(x.id,40)}<div style="flex:1;display:grid;gap:2px"><div style="font-weight:600;line-height:1.18;color:#111827">${t(p.n)}</div><div style="display:flex;align-items:center;gap:5px"><span style="font-weight:700;color:#EE4D2D">${v(p.p)}</span><span class="var" style="background:#F1F5F9;color:#334155;font-weight:600">${t(SRC[p.src])}</span></div><div><span class="tier ${x.tier===1?'t1':'t2'}">${t(x.badge)}</span></div></div><button class="addb" data-a="sug" data-id="${x.id}">+ ${t(N('Add','Thêm'))}</button></div>`}).join('')+
-  `<div class="lnkrow"><button class="lnk" data-a="save">${t(N('Save for later','Lưu mua sau'))}</button><button class="lnk" data-a="dis">${t(N('Not needed','Không cần nữa'))}</button></div></div>`;
+  `<div class="lnkrow">${leftBtn}<button class="lnk" data-a="dis">${disLab}</button></div></div>`;
 }
 
 function cart(s){
@@ -740,6 +744,7 @@ function co(s){
  ${c.saved?`<div class="row sm"><span class="mut">${t(N('Shipping discount','Giảm phí ship'))}</span><span class="or">-${v(c.saved)}</span></div>`:''}
  <div class="row"><span>${t(N('Total payment','Tổng thanh toán'))}</span><span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div></div></div>
  <div class="btm" style="justify-content:flex-end;align-items:center;gap:10px;padding-left:10px"><div style="text-align:right"><div>${t(N('Total','Tổng'))} <span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div>${c.saved?`<div class="sm or">${t(N('Saved','Tiết kiệm'))} ${v(c.saved)}</div>`:''}</div><button class="obtn" style="min-height:48px;padding:0 18px" data-a="place">${t(N('Place Order','Đặt hàng'))}</button></div>`;
+ if(s.toast)h+=`<div class="toast"><div>${t(s.toast)}</div></div>`;
  return h;
 }
 
@@ -944,7 +949,7 @@ function onTap(e){
  if(mode==='guide'){mode='free';stop()}
  if(a==='q')A.q(S,id,+b.dataset.d);else if(a==='sq')A.sq(S,+b.dataset.d);else if(id)A[a](S,id);else A[a](S);
  syncStepFromScreen(S);
- if(a==='add'||a==='save')setTimeout(()=>{S.toast=null;render()},1500);
+ if(a==='add'||a==='save'||a==='dis')setTimeout(()=>{S.toast=null;render()},1800);
  render();
  if(a==='coOpen'){const el=$('scr').querySelector('.sug');if(el)el.scrollIntoView({block:'nearest'})}
 }
