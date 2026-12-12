@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-ship Planner prototype</title>
+<meta name="claude:search" content="Side-by-side shopping app prototype comparing today's purchase flow with a version that helps young shoppers reach free shipping using items they already saved. Two live phone mock-ups go from product page, variant sheet and cart to checkout and order placed, with the shopper's thoughts under each and a result comparison at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EF,#0E1424);--panel:light-dark(#FFFFFF,#18203A);--ink:light-dark(#0D2146,#EEF1F8);--mute:light-dark(#5A6478,#A8B0C4);--line:light-dark(#E6E1DC,#2A3454);--or:#EE4D2D;--or2:light-dark(#C2410C,#FF8A65);--soft:light-dark(#FFF1EC,#2B1F24);--grey:light-dark(#E9E7E4,#232B45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#0D2146;color:#fff;padding:22px 20px 18px}
+header .in{max-width:1180px;margin:auto;display:grid;gap:14px}
+header .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header small{color:#B9C3DA;font-size:13px}
+header h1{font-size:clamp(24px,3.4vw,38px);line-height:1.12;margin:0;font-weight:800;max-width:920px}
+header h1 b{color:#FF7A59}
+.lang{display:flex;border:1px solid #33456F;border-radius:999px;overflow:hidden}
+.lang button{background:transparent;border:0;color:#DCE3F2;padding:8px 14px;font-size:13px;min-height:40px}
+.lang button[aria-pressed=true]{background:#fff;color:#0D2146;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1px solid #33456F;background:transparent;color:#DCE3F2;border-radius:999px;padding:8px 16px;font-size:14px;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#fff;font-weight:700}
+</style>
+<header><div class="in">
+ <div class="top"><small id="sub"></small><div class="lang" role="group" aria-label="Language"><button id="lvi" aria-pressed="true">VI</button><button id="len" aria-pressed="false">EN</button></div></div>
+ <h1 id="hero"></h1>
+ <nav class="tabs" id="tabs" aria-label="Stories"></nav>
+</div></header>
+
+<style>
+.ctl{position:sticky;top:8px;z-index:5;margin:14px auto 0;width:max-content;max-width:calc(100% - 16px);background:#0D2146;color:#fff;border-radius:999px;padding:6px;display:flex;gap:4px;align-items:center;box-shadow:0 12px 30px rgba(13,33,70,.35);overflow-x:auto}
+.ctl button{border:0;background:transparent;color:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-size:14px;white-space:nowrap}
+.ctl button.on{background:var(--or);font-weight:700}
+.ctl button:disabled{opacity:.35}
+.ctl .cnt{font-size:13px;color:#B9C3DA;padding:0 8px;white-space:nowrap}
+.cap{max-width:1180px;margin:18px auto 0;padding:0 16px;text-align:center}
+.cap .k{font-size:13px;font-weight:700;color:var(--or2)}
+.cap h2{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:4px 0 0}
+</style>
+<div class="ctl" role="toolbar" aria-label="Walkthrough"><button id="prev"></button><button id="play"></button><button id="next"></button><span class="cnt" id="cnt"></span><button id="reset"></button></div>
+<div class="cap"><div class="k" id="kick"></div><h2 id="stitle"></h2></div>
+
+<style>
+.duo{max-width:1180px;margin:16px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:820px){.duo{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:12px;justify-items:center;align-content:start}
+.lab{font-weight:800;font-size:15px;border-radius:999px;padding:6px 16px}
+.lab.a{background:var(--grey);color:var(--mute)}.lab.b{background:var(--or);color:#fff}
+.phone{width:375px;max-width:100%;height:740px;border-radius:44px;background:#111;padding:11px;box-shadow:0 26px 50px -22px rgba(13,33,70,.45)}
+.side.a .phone{background:#5d6170}
+.think{width:375px;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;position:relative;font-size:15px;min-height:74px}
+.think::before{content:"";position:absolute;top:-8px;left:40px;width:14px;height:14px;background:var(--panel);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.think b{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.side.b .think,.side.b .think::before{border-color:var(--or)}
+.tap{font-size:12px;color:var(--mute);text-align:center}
+</style>
+<section class="duo">
+ <div class="side a"><span class="lab a" id="labA"></span><div class="phone"><div class="app" id="scrA"></div></div><div class="think"><b>Minh</b><span id="thA"></span></div></div>
+ <div class="side b"><span class="lab b" id="labB"></span><div class="phone"><div class="app" id="scrB"></div></div><div class="think"><b>Minh</b><span id="thB"></span></div></div>
+</section>
+<p class="tap" id="tap"></p>
+
+<style>
+.app{height:100%;border-radius:33px;overflow:hidden;background:#F5F5F5;color:#222;display:flex;flex-direction:column;position:relative;font:13px/1.4 Roboto,"Be Vietnam Pro",Arial,sans-serif;color-scheme:light}
+.app button{font-family:inherit}
+.nav{height:48px;flex:none;background:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;border-bottom:1px solid #EEE}
+.nav .ib{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;position:relative}
+.nav h3{margin:0;font-size:16px;font-weight:500;flex:1}
+.badge{position:absolute;top:3px;right:2px;background:#EE4D2D;color:#fff;border:1.5px solid #fff;border-radius:99px;font-size:10px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 3px}
+.body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;padding:12px}
+.or{color:#EE4D2D}.mut{color:#757575}.sm{font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.line{display:flex;align-items:center;gap:8px;padding:11px 12px;background:#fff;border-top:1px solid #F2F2F2;font-size:13px}
+.line .grow{flex:1}
+.chev{color:#BDBDBD}
+.btm{flex:none;background:#fff;border-top:1px solid #EEE;display:flex;align-items:stretch;min-height:52px}
+.obtn{background:#EE4D2D;color:#fff;border:0;font-size:14px;font-weight:500;padding:0 18px;min-height:48px}
+.gbtn{background:#fff;border:0;display:grid;place-items:center;font-size:11px;color:#26AA99;padding:4px 14px;border-right:1px solid #EEE}
+.cb{width:20px;height:20px;border-radius:3px;border:1.5px solid #BDBDBD;display:grid;place-items:center;flex:none;background:#fff;padding:0}
+.cb.on{background:#EE4D2D;border-color:#EE4D2D}
+.cbw{width:40px;height:40px;border:0;background:none;display:grid;place-items:center;flex:none;padding:0}
+.qty{display:flex;border:1px solid #DDD;border-radius:2px}
+.qty button{width:28px;height:28px;border:0;background:#fff;font-size:16px;color:#555}
+.qty span{width:34px;text-align:center;line-height:28px;border-left:1px solid #DDD;border-right:1px solid #DDD}
+.var{display:inline-flex;gap:4px;align-items:center;background:#F5F5F5;color:#757575;font-size:12px;padding:2px 6px;border-radius:2px}
+.th{border-radius:4px;display:grid;place-items:center;flex:none;overflow:hidden}
+.strike{text-decoration:line-through;color:#9E9E9E;margin-right:4px}
+.fs{color:#26AA99;font-size:12px;display:flex;gap:5px;align-items:center}
+.plan{background:#FFF6F3;border:1px solid #FFD5C9}
+.prog{height:6px;border-radius:99px;background:#FFE1D8;overflow:hidden}.prog i{display:block;height:100%;background:#EE4D2D;transition:width .5s}
+.sug{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #F1E3DE;border-radius:4px;padding:8px}
+.tag{font-size:10px;color:#EE4D2D;border:1px solid #EE4D2D;border-radius:2px;padding:0 4px;display:inline-block}
+.addb{border:1px solid #EE4D2D;background:#fff;color:#EE4D2D;font-size:12px;border-radius:2px;padding:0 10px;min-height:30px}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.sheet .in{background:#fff;width:100%;padding:14px;display:grid;gap:12px}
+.chip{border:1px solid #DDD;background:#F5F5F5;border-radius:2px;padding:6px 12px;font-size:13px}
+.chip.on{border-color:#EE4D2D;color:#EE4D2D;background:#fff}
+.toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;border-radius:6px;padding:16px 18px;text-align:center;font-size:13px;width:200px}
+.hl{outline:3px solid #EE4D2D!important;outline-offset:-3px;animation:pulse 1.4s ease-in-out infinite}
+.hlg{outline:3px solid #8C92A0!important;outline-offset:-3px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{outline-color:transparent}}
+.addr{background:#fff;padding:12px;display:flex;gap:8px}
+</style>
+
+<style>
+.res{max-width:1180px;margin:22px auto 0;padding:0 16px}
+.res .in{background:#0D2146;color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.res .in{grid-template-columns:minmax(0,1fr)}}
+.res h3{margin:0 0 4px;font-size:15px;color:#B9C3DA;font-weight:600}
+.res .big{font-size:28px;font-weight:800;line-height:1.15}
+.res .a .big{color:#C9CFDC}.res .b .big{color:#FF7A59}
+.res p{margin:6px 0 0;color:#DCE3F2;font-size:14px}
+.imp{max-width:1180px;margin:36px auto 0;padding:0 16px}
+.imp h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 14px;line-height:1.2}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.nums{grid-template-columns:minmax(0,1fr)}}
+.nums div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.nums b{display:block;font-size:30px;line-height:1.1;color:var(--or2);font-weight:800}
+.nums span{font-size:14px;color:var(--mute)}
+.why{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.why h3{margin:0 0 10px;font-size:16px}
+.bars{display:grid;gap:7px}
+.bars div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
+.bars i{display:block;height:16px;border-radius:6px;background:var(--line)}
+.bars .me i{background:var(--or)}.bars .me{font-weight:800}
+.src{font-size:12px;color:var(--mute);margin-top:10px}
+details{max-width:1180px;margin:18px auto 20px;padding:0 16px}
+details>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:820px){details>div{grid-template-columns:minmax(0,1fr)}}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details h4{margin:0 0 8px;font-size:14px}
+details ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.ev{display:grid;gap:4px;max-height:300px;overflow:auto;font-size:13px}
+.ev div{padding:6px 8px;border-radius:8px;background:var(--soft)}
+.ev code{font-weight:700;color:var(--or2)}
+.disc{font-size:12px;color:var(--mute);max-width:1180px;margin:0 auto 40px;padding:0 16px}
+</style>
+<section class="res" id="res" hidden><div class="in"><div class="a"><h3 id="rA1"></h3><div class="big" id="rA2"></div><p id="rA3"></p></div><div class="b"><h3 id="rB1"></h3><div class="big" id="rB2"></div><p id="rB3"></p></div></div></section>
+<section class="imp"><h2 id="impH"></h2><div class="nums" id="nums"></div>
+<div class="why"><h3 id="whyH"></h3><div class="bars" id="bars"></div><p class="src" id="whyS"></p></div></section>
+<details><summary id="detS"></summary><div><div><h4 id="rulH"></h4><ul id="rul"></ul></div><div><h4 id="evH"></h4><div class="ev" id="ev"></div></div></div></details>
+<p class="disc" id="disc"></p>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let L='vi';
+const N=(vi,en)=>({vi,en});
+const t=o=>typeof o==='string'?o:(o[L]??o.vi);
+const v=n=>'₫'+Math.round(n*1000).toLocaleString('vi-VN');
+const kk=n=>n+'k';
+const pc=x=>String(x).replace('.',L==='vi'?',':'.');
+
+/* ---------- catalogue ---------- */
+const SHOPS={A:'Glow Lab Official',B:'Sunny Beauty',C:'Bath House',D:'Lip Corner',E:'Home Gadget'};
+const P={
+ srm:{n:N('Sữa rửa mặt dịu nhẹ cho da nhạy cảm 100ml','Gentle cleanser for sensitive skin 100ml'),p:104,s:'A',c:'#FFE3D9',f:'tube',k:'#F28B6E'},
+ st:{n:N('Sữa tắm dưỡng ẩm hương hoa 500ml','Moisturising floral body wash 500ml'),p:120,s:'C',c:'#E3ECFF',f:'bottle',k:'#6F8FE0',src:'cart'},
+ kcn:{n:N('Kem chống nắng SPF50 PA++++ 50ml','Sunscreen SPF50 PA++++ 50ml'),p:98,s:'B',c:'#FFF3C4',f:'tube',k:'#E0A800',src:'wish'},
+ btt:{n:N('Bông tẩy trang cotton 120 miếng','Cotton pads, 120 pcs'),p:35,s:'A',c:'#E2F4E8',f:'pads',k:'#59B37A',src:'rebuy'},
+ son:{n:N('Son dưỡng môi không màu','Clear lip balm'),p:45,s:'D',c:'#FCE4F1',f:'tube',k:'#D9679E',src:'liked'},
+ msay:{n:N('Máy sấy tóc mini gấp gọn','Foldable mini hair dryer'),p:259,s:'E',c:'#EDE9FE',f:'bottle',k:'#8B7BD8',src:'wish'},
+ serum:{n:N('Serum B5 phục hồi 30ml','B5 repair serum 30ml'),p:150,s:'B',c:'#E0F2FE',f:'bottle',k:'#4FA3D9',src:'liked',oos:true}
+};
+const SRC={cart:N('Đã có trong giỏ','Already in your cart'),wish:N('Bạn đã lưu','You saved this'),liked:N('Bạn đã thích','You liked this'),rebuy:N('Bạn đã mua 3 lần','Bought 3 times')};
+const PRI={cart:0,wish:1,liked:1,rebuy:2};
+const TH=200,CAP=50,FEE=24;
+function art(id,w){const p=P[id];const s=w;let g;
+ if(p.f==='tube')g=`<rect x="${s*.36}" y="${s*.12}" width="${s*.28}" height="${s*.62}" rx="${s*.06}" fill="${p.k}"/><rect x="${s*.4}" y="${s*.74}" width="${s*.2}" height="${s*.12}" rx="${s*.02}" fill="#3B3F4A"/><rect x="${s*.4}" y="${s*.3}" width="${s*.2}" height="${s*.16}" rx="${s*.02}" fill="#fff" opacity=".85"/>`;
+ else if(p.f==='bottle')g=`<rect x="${s*.33}" y="${s*.28}" width="${s*.34}" height="${s*.6}" rx="${s*.07}" fill="${p.k}"/><rect x="${s*.43}" y="${s*.14}" width="${s*.14}" height="${s*.15}" fill="#3B3F4A"/><rect x="${s*.38}" y="${s*.45}" width="${s*.24}" height="${s*.2}" rx="${s*.02}" fill="#fff" opacity=".85"/>`;
+ else g=[0,1,2].map(i=>`<ellipse cx="${s*.5}" cy="${s*(.66-i*.12)}" rx="${s*.26}" ry="${s*.08}" fill="#fff" stroke="${p.k}" stroke-width="${s*.02}"/>`).join('');
+ return `<div class="th" style="width:${w}px;height:${w}px;background:${p.c}"><svg width="${w}" height="${w}" viewBox="0 0 ${w} ${w}" aria-hidden="true">${g}</svg></div>`}
+
+/* ---------- engine (one per phone) ---------- */
+function init(planner,pool){const s={planner,scr:'pdp',open:false,sheet:false,toast:null,qty:1,vr:'100ml',items:[],dismiss:0,placed:null,pool:[],ev:[]};
+ if(pool==='empty')s.pool=['son','msay','serum'];else{s.items=[{id:'st',sel:false,q:1}];s.pool=['kcn','son','msay','serum','btt']}
+ if(planner)log(s,'pdp_total_shown',N('Hiện tổng về tay ≈₫128.000','All-in total ≈₫128,000 shown'));return s}
+function log(s,name,d){s.ev.push({name,d})}
+function calc(s){const sel=s.items.filter(x=>x.sel),sub=sel.reduce((a,x)=>a+P[x.id].p*x.q,0),shops=[...new Set(sel.map(x=>P[x.id].s))],base=FEE*shops.length,free=s.planner&&sub>=TH,ship=free?0:base;
+ return {sel,sub,shops,base,free,ship,total:sub+ship,gap:Math.max(0,TH-sub),n:sel.reduce((a,x)=>a+x.q,0)}}
+function cands(s){const c=calc(s);if(!s.planner)return {show:[],c};
+ const ids=[...s.items.filter(x=>!x.sel).map(x=>x.id),...s.pool.filter(id=>!s.items.some(x=>x.id===id))];
+ const all=ids.map(id=>{const p=P[id],same=c.shops.includes(p.s),reach=c.sub+p.p>=TH;const ok=!(p.oos||p.p>c.gap+CAP||(!same&&!reach));
+  const eff=reach?N('Nếu bạn cũng cần món này, thêm vào là cả đơn được miễn ship.','If you need this too, adding it makes the whole order ship free.'):N('Nếu bạn cũng cần, thêm vào không tốn thêm ship vì chung shop.','If you need it too, it adds no shipping since it\'s the same shop.');
+  return {id,ok,eff,reach,same}});
+ const show=c.sub>0&&!c.free&&!s.dismiss?all.filter(x=>x.ok).sort((a,b)=>PRI[P[a.id].src]-PRI[P[b.id].src]||(b.reach-a.reach)).slice(0,3):[];
+ return {show,c}}
+const A={
+ sheet(s){s.sheet=true;s.toast=null},
+ close(s){s.sheet=false},
+ vr(s,x){s.vr=x},sq(s,d){s.qty=Math.max(1,s.qty+d)},
+ add(s){s.sheet=false;const it=s.items.find(x=>x.id==='srm');if(it){it.q+=s.qty;it.sel=true}else s.items.unshift({id:'srm',sel:true,q:s.qty});s.toast=N('Đã thêm vào Giỏ hàng','Added to cart')},
+ cart(s){s.scr='cart';s.toast=null;if(s.planner&&cands(s).show.length)log(s,'planner_line_shown',N('Hiện 1 dòng gợi ý thu gọn','Collapsed suggestion line shown'))},
+ sug(s,id){const it=s.items.find(x=>x.id===id);if(it)it.sel=true;else s.items.push({id,sel:true,q:1,sg:true});log(s,'suggestion_added',N(`${t(P[id].n)} · giỏ ${kk(calc(s).sub)}`,`${t(P[id].n)} · cart ${kk(calc(s).sub)}`))},
+ rm(s,id){const i=s.items.findIndex(x=>x.id===id);if(i<0)return;if(P[id].src==='cart')s.items[i].sel=false;else s.items.splice(i,1);if(s.planner)log(s,'suggestion_removed',N('Phí ship hiện lại','Shipping shown again'))},
+ tog(s,id){const it=s.items.find(x=>x.id===id);it.sel=!it.sel},
+ all(s){const on=!s.items.every(x=>x.sel);s.items.forEach(x=>x.sel=on)},
+ q(s,id,d){const it=s.items.find(x=>x.id===id);it.q=Math.max(1,it.q+d)},
+ open(s){s.open=true;log(s,'suggestion_opened',N(`Người dùng tự mở ${cands(s).show.length} gợi ý`,`Shopper opened ${cands(s).show.length} suggestions`))},
+ fold(s){s.open=false},
+ dis(s){s.dismiss++;log(s,'suggestion_dismissed',N('Ẩn gợi ý','Suggestions hidden'))},
+ co(s){if(!calc(s).sub)return;s.scr='co';s.toast=null;log(s,'checkout_start',N(`Tổng ${v(calc(s).total)}`,`Total ${v(calc(s).total)}`))},
+ place(s){const c=calc(s);s.placed={total:c.total,saved:c.free?c.base:0,n:c.n};s.scr='done';log(s,'order_placed',N(`${v(c.total)}, ship đỡ được ${v(s.placed.saved)}`,`${v(c.total)}, shipping saved ${v(s.placed.saved)}`))},
+ back(s){s.scr=s.scr==='co'?'cart':'pdp'},
+ leave(s){s.scr='leave'},lost(s){s.scr='lost'},home(s){s.scr='pdp'}
+};
+
+/* ---------- stories ---------- */
+const ST=[
+ {id:'reach',name:N('Minh mua thêm món đã định mua','Minh adds something already planned'),pool:'full',steps:[
+  {k:N('Trang sản phẩm','Product page'),h:N('Minh tìm được sữa rửa mặt ₫104.000','Minh finds a ₫104,000 cleanser'),a:N('104k, giá ổn. Phí ship chưa thấy đâu.','104k, fair. No idea about shipping yet.'),b:N('Biết luôn tổng về tay khoảng 128k. Mà mình cũng đang định mua kem chống nắng…','Already know it\'s about 128k all-in. And I was planning to get sunscreen too…'),hA:'addBtn',hB:'pdpTotal'},
+  {B:s=>A.sheet(s),A:s=>A.sheet(s),k:N('Chọn phân loại','Choose variant'),h:N('Minh chọn loại 100ml, số lượng 1','Minh picks 100ml, quantity 1'),a:N('Lấy 1 tuýp 100ml.','One 100ml tube.'),b:N('Lấy 1 tuýp 100ml.','One 100ml tube.'),hA:'sheetBtn',hB:'sheetBtn'},
+  {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Giỏ hàng','Cart'),h:N('Mở giỏ hàng: chỗ phí ship lần đầu lộ ra','Opening the cart: where shipping first shows up'),a:N('Ủa, thêm 24k phí ship? Gần 1/4 giá món luôn…','Wait, 24k shipping? Almost a quarter of the price…'),b:N('Ơ, có món mình đã lưu gom chung được để miễn ship à? Xem thử.','Oh, something I saved could get me free shipping? Let me look.'),hA:'cartShip',hB:'planLine'},
+  {B:s=>A.open(s),k:N('Minh tự mở xem','Minh opens it'),h:N('Gợi ý thu gọn, chỉ mở khi Minh muốn','Suggestions stay folded until Minh opens them'),a:N('24k ship… để nghĩ thêm.','24k shipping… let me think.'),b:N('Kem chống nắng mình lưu tuần trước đây rồi. Đằng nào cũng định mua.','There\'s the sunscreen I saved last week. I was going to buy it anyway.'),hA:'cartShip',hB:'sug-kcn'},
+  {B:s=>A.sug(s,'kcn'),A:s=>A.leave(s),k:N('Quyết định','Decision'),h:N('Ở lại hay rời đi','Stay or leave'),a:N('Thôi, để mở app khác xem có rẻ hơn không.','Never mind, let me check another app.'),b:N('Thêm món mình vốn cần, cả đơn được miễn ship. Đỡ 48k tiền ship so với mua hai lần.','Added something I needed, the whole order ships free. 48k less than buying twice.'),hA:'leave',hB:'cartFoot'},
+  {B:s=>A.co(s),A:s=>A.lost(s),k:N('Thanh toán','Checkout'),h:N('Trang thanh toán quen thuộc, không phí mới','The usual checkout, no new fees'),a:N('(Minh đã mua ở nơi khác.)','(Minh bought it elsewhere.)'),b:N('Phí vận chuyển gạch ngang về ₫0. Đúng như mình thấy ở giỏ.','Shipping crossed out to ₫0, exactly as the cart said.'),hA:'lost',hB:'coShip'},
+  {B:s=>A.place(s),k:N('Kết quả','Result'),h:N('Cùng một nhu cầu, hai kết cục khác nhau','Same need, two different endings'),a:N('(Shopee không biết vì sao mất đơn.)','(Shopee never learns why the order was lost.)'),b:N('Có đủ thứ mình cần, không mất đồng ship nào.','Got everything I needed, paid nothing for shipping.'),hA:'lost',hB:'done'}],
+  res:{a:N('0 đơn','0 orders'),a3:N('Giỏ ₫104.000 bị bỏ. 40% người bỏ giỏ như Minh mua cùng món ở nơi khác.','A ₫104,000 cart abandoned. 40% of shoppers who abandon like Minh buy the same item elsewhere.'),b:N('1 đơn · 2 món · ship ₫0','1 order · 2 items · ₫0 shipping'),b3:N('Minh mua cả hai món đã định mua và đỡ 48k tiền ship, vì mua riêng thì mỗi đơn mất 24k. Không có món nào là món mới.','Minh buys both planned items and saves 48k, since two separate orders would each pay 24k. Nothing new was pushed.')}},
+ {id:'ratio',name:N('Minh gom thêm món hay dùng','Minh adds an everyday item'),pool:'full',steps:[
+  {k:N('Trang sản phẩm','Product page'),h:N('Minh tìm được sữa rửa mặt ₫104.000','Minh finds a ₫104,000 cleanser'),a:N('104k, giá ổn.','104k, fair.'),b:N('Tổng về tay khoảng 128k. Biết trước rồi.','About 128k all-in. Good to know.'),hA:'addBtn',hB:'pdpTotal'},
+  {B:s=>A.sheet(s),A:s=>A.sheet(s),k:N('Chọn phân loại','Choose variant'),h:N('Minh chọn loại 100ml, số lượng 1','Minh picks 100ml, quantity 1'),a:N('Lấy 1 tuýp.','One tube.'),b:N('Lấy 1 tuýp.','One tube.'),hA:'sheetBtn',hB:'sheetBtn'},
+  {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Giỏ hàng','Cart'),h:N('Mở giỏ hàng: chỗ phí ship lần đầu lộ ra','Opening the cart: where shipping first shows up'),a:N('24k ship cho một tuýp 104k? Hơi phí.','24k shipping for one 104k tube? Not worth it.'),b:N('Có món đã lưu gom chung được à? Xem thử.','Something I saved could be bundled? Let me look.'),hA:'cartShip',hB:'planLine'},
+  {B:s=>A.open(s),k:N('Minh tự mở xem','Minh opens it'),h:N('Gợi ý thu gọn, chỉ mở khi Minh muốn','Suggestions stay folded until Minh opens them'),a:N('24k ship… để nghĩ thêm.','24k shipping… let me think.'),b:N('Bông tẩy trang cùng shop, nhà sắp hết. Gom luôn khỏi đặt riêng mất thêm 24k.','Cotton pads from the same shop, running low. Bundle them, no separate 24k delivery.'),hA:'cartShip',hB:'sug-btt'},
+  {B:s=>A.sug(s,'btt'),A:s=>A.leave(s),k:N('Quyết định','Decision'),h:N('Ở lại hay rời đi','Stay or leave'),a:N('Thôi, để hôm khác hoặc mua chỗ khác.','Never mind, another day or another app.'),b:N('Cùng 24k ship mà được 2 món, tính ra mỗi món chỉ 12k. Hời hơn hẳn.','Same 24k for 2 items, about 12k each. Much better deal.'),hA:'leave',hB:'cartFoot'},
+  {B:s=>A.co(s),A:s=>A.lost(s),k:N('Thanh toán','Checkout'),h:N('Một kiện, một lần phí ship','One parcel, one shipping fee'),a:N('(Minh rời Shopee.)','(Minh left Shopee.)'),b:N('Hai món, một lần giao.','Two items, one delivery.'),hA:'lost',hB:'coShip'},
+  {B:s=>A.place(s),k:N('Kết quả','Result'),h:N('Không cần đủ 200k vẫn giữ được đơn','The order is kept without reaching 200k'),a:N('(Shopee mất đơn.)','(Shopee loses the order.)'),b:N('Mua xong món cần, đỡ phải đặt thêm đơn nữa.','Got what I needed, no second order later.'),hA:'lost',hB:'done'}],
+  res:{a:N('0 đơn','0 orders'),a3:N('24k ship cho một tuýp 104k, Minh thấy không đáng và rời đi.','24k shipping for one 104k tube felt not worth it, so Minh left.'),b:N('1 đơn · 2 món · ship ₫24.000','1 order · 2 items · ₫24,000 shipping'),b3:N('Vẫn 24k ship nhưng cho 2 món, tính ra mỗi món chỉ 12k. Món sắp hết không cần đặt riêng rồi trả thêm 24k nữa.','Still 24k shipping but for 2 items, about 12k each. The item running low needs no separate order and another 24k.')}},
+ {id:'pay',name:N('Minh chỉ cần đúng 1 món','Minh needs just one item'),pool:'full',steps:[
+  {k:N('Trang sản phẩm','Product page'),h:N('Minh tìm được sữa rửa mặt ₫104.000','Minh finds a ₫104,000 cleanser'),a:N('104k, giá ổn.','104k, fair.'),b:N('Tổng về tay khoảng 128k. Ok, chấp nhận được.','About 128k all-in. OK with that.'),hA:'addBtn',hB:'pdpTotal'},
+  {B:s=>A.sheet(s),A:s=>A.sheet(s),k:N('Chọn phân loại','Choose variant'),h:N('Minh chọn loại 100ml, số lượng 1','Minh picks 100ml, quantity 1'),a:N('Lấy 1 tuýp.','One tube.'),b:N('Lấy 1 tuýp.','One tube.'),hA:'sheetBtn',hB:'sheetBtn'},
+  {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Giỏ hàng','Cart'),h:N('Mở giỏ hàng: chỗ phí ship lần đầu lộ ra','Opening the cart: where shipping first shows up'),a:N('Ủa, thêm 24k ship?','Wait, 24k shipping?'),b:N('Có gợi ý nhưng hôm nay mình chỉ cần 1 món. Nút Mua hàng vẫn ở ngay đây.','There are suggestions, but I only need one thing today. Check out is right there.'),hA:'cartShip',hB:'buyBtn'},
+  {B:s=>A.co(s),A:s=>A.leave(s),k:N('Quyết định','Decision'),h:N('Ở lại hay rời đi','Stay or leave'),a:N('Thôi, để mở app khác xem.','Never mind, let me check another app.'),b:N('₫128.000, đúng con số mình thấy từ đầu. Không bất ngờ gì.','₫128,000, the number I saw from the start. No surprise.'),hA:'leave',hB:'coShip'},
+  {B:s=>A.place(s),A:s=>A.lost(s),k:N('Kết quả','Result'),h:N('Không bị ép mua thêm, vẫn mua trên Shopee','No pressure to add more, still buys on Shopee'),a:N('(Shopee mất đơn.)','(Shopee loses the order.)'),b:N('Xong. Nhanh như bình thường.','Done. As quick as usual.'),hA:'lost',hB:'done'}],
+  res:{a:N('0 đơn','0 orders'),a3:N('Minh chỉ thấy phí ship ở giỏ, bị bất ngờ và rời đi.','Minh only saw shipping in the cart, got surprised and left.'),b:N('1 đơn · ₫128.000','1 order · ₫128,000'),b3:N('Minh biết tổng tiền từ trang sản phẩm, nên quyết định trả ship là quyết định có đủ thông tin.','Minh knew the total from the product page, so paying shipping was an informed choice.')}},
+ {id:'empty',name:N('Không có món nào phù hợp','Nothing suitable to add'),pool:'empty',steps:[
+  {k:N('Trang sản phẩm','Product page'),h:N('Lần này Minh chưa lưu món nào phù hợp','This time Minh has nothing suitable saved'),a:N('104k, giá ổn.','104k, fair.'),b:N('Tổng về tay khoảng 128k.','About 128k all-in.'),hA:'addBtn',hB:'pdpTotal'},
+  {B:s=>A.sheet(s),A:s=>A.sheet(s),k:N('Chọn phân loại','Choose variant'),h:N('Minh chọn loại 100ml, số lượng 1','Minh picks 100ml, quantity 1'),a:N('Lấy 1 tuýp.','One tube.'),b:N('Lấy 1 tuýp.','One tube.'),hA:'sheetBtn',hB:'sheetBtn'},
+  {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Giỏ hàng','Cart'),h:N('Không có món đã lưu nào phù hợp: giỏ để yên','No saved item fits: the cart stays quiet'),a:N('Ủa, thêm 24k ship?','Wait, 24k shipping?'),b:N('Giỏ không chèn gợi ý gì vì mình chưa lưu món nào phù hợp. Nhìn là thấy tổng tiền.','No suggestions squeezed in, since I saved nothing that fits. The total is clear.'),hA:'cartShip',hB:'cartFoot'},
+  {B:s=>A.co(s),A:s=>A.leave(s),k:N('Quyết định','Decision'),h:N('Ở lại hay rời đi','Stay or leave'),a:N('Thôi, để xem chỗ khác.','Never mind, I\'ll look elsewhere.'),b:N('Biết trước tổng rồi nên mua luôn.','I knew the total already, so I\'ll buy it.'),hA:'leave',hB:'coShip'},
+  {B:s=>A.place(s),A:s=>A.lost(s),k:N('Kết quả','Result'),h:N('Planner chỉ dùng nhu cầu có sẵn, không upsell','The planner only uses existing intent, no upsell'),a:N('(Shopee mất đơn.)','(Shopee loses the order.)'),b:N('Không ai ép mình mua thêm.','Nobody pushed me to buy more.'),hA:'lost',hB:'done'}],
+  res:{a:N('0 đơn','0 orders'),a3:N('Phí ship hiện muộn, Minh rời đi.','Shipping appeared late, Minh left.'),b:N('1 đơn · ₫128.000','1 order · ₫128,000'),b3:N('Khi không có món phù hợp, planner im lặng. Đây là ranh giới giữa planner và upsell.','With nothing suitable, the planner stays quiet. That is the line between the planner and upsell.')}}
+];
+
+/* ---------- icons ---------- */
+const I={
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+ backW:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+ cartW:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+ cartT:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M13 9.5v4M11 11.5h4"/></svg>',
+ chat:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ truck:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
+ shop:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/></svg>',
+ tick:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+ pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ tkt:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V6a1 1 0 011-1h16a1 1 0 011 1v3a3 3 0 000 6v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a3 3 0 000-6z"/></svg>',
+ cash:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ star:'<svg width="12" height="12" viewBox="0 0 24 24" fill="#FFCE3D" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>'
+};
+const chev='<span class="chev">›</span>';
+const cbox=(on,a,id,lab)=>`<button class="cbw" data-a="${a}"${id?` data-id="${id}"`:''} aria-label="${lab}" aria-pressed="${on}"><span class="cb${on?' on':''}">${on?I.tick:''}</span></button>`;
+
+/* ---------- screens ---------- */
+let st,step=0,SA,SB,mode='guide',timer=null;
+const H=(s,x)=>{if(mode!=='guide')return'';const d=st.steps[step];return s.planner?(d.hB===x?' hl':''):(d.hA===x?' hlg':'')};
+function pdp(s){
+ const cnt=s.items.reduce((a,x)=>a+x.q,0);
+ let h=`<div class="body" style="gap:8px"><div style="position:relative">${`<div style="height:300px;background:#FFE3D9;display:grid;place-items:center">${art('srm',220).replace('class="th"','class="th" style="background:transparent"')}</div>`}
+ <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between"><button class="ib" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center" aria-label="Back">${I.backW}</button><button data-a="cart" style="width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;position:relative" aria-label="Cart">${I.cartW}${cnt?`<span class="badge">${cnt}</span>`:''}</button></div>
+ <span style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.4);color:#fff;font-size:11px;border-radius:99px;padding:2px 8px">1/5</span></div>
+ <div class="card" style="display:grid;gap:6px"><div class="or" style="font-size:22px;font-weight:500">${v(104)}</div><div style="font-size:15px;line-height:1.35">${t(P.srm.n)}</div><div class="sm mut" style="display:flex;gap:6px;align-items:center">${I.star} 4.9 <span style="color:#DDD">|</span> ${t(N('Đã bán 2,1k','2.1k sold'))}</div></div>`;
+ if(s.planner)h+=`<div class="card plan${H(s,'pdpTotal')}" style="display:grid;gap:3px"><div style="font-size:14px;font-weight:700">${t(N('Tổng tiền về tay: khoảng ','All-in price: about '))}<span class="or">${v(128)}</span></div><div class="sm mut">${t(N('Đã tính luôn ₫24.000 phí ship, không bất ngờ ở giỏ','Includes ₫24,000 shipping, no surprise at the cart'))}</div><div class="sm" style="color:#C2410C;font-weight:600">${t(N('Đang định mua thêm món khác? Gom chung đủ ₫200.000 là được miễn ship, shop nào cũng tính.','Planning to buy something else? Bundle up to ₫200,000 for free shipping, any shop counts.'))}</div></div>`;
+ h+=`<div class="line" style="align-items:flex-start">${I.truck}<div class="grow"><div>${t(N('Nhận hàng dự kiến 15 Th12 - 17 Th12','Estimated delivery Dec 15 - 17'))}</div><div class="sm mut">${t(N('Miễn phí vận chuyển cho đơn từ ₫200.000','Free shipping on orders from ₫200,000'))}</div></div>${chev}</div>
+ <div class="line"><span class="grow">${t(N('Phân loại','Variant'))}: <span class="mut">100ml, 50ml</span></span>${chev}</div>
+ <div class="card" style="display:flex;gap:10px;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:#FFE3D9;display:grid;place-items:center;font-weight:700;color:#C2410C">GL</div><div style="flex:1"><div style="font-weight:500">${SHOPS.A}</div><div class="sm mut">${t(N('Online 5 phút trước · TP. Hồ Chí Minh','Active 5 min ago · Ho Chi Minh City'))}</div></div><span style="border:1px solid #EE4D2D;color:#EE4D2D;font-size:12px;padding:4px 10px;border-radius:2px">${t(N('Xem Shop','View shop'))}</span></div>
+ <div class="card"><div class="row"><b style="font-weight:500">${t(N('Đánh giá sản phẩm','Product ratings'))}</b><span class="sm or">${t(N('Xem tất cả','See all'))} ›</span></div><div class="sm mut" style="margin-top:4px;display:flex;gap:4px;align-items:center">${I.star.repeat(5)} 4.9/5</div></div></div>
+ <div class="btm"><button class="gbtn" aria-label="Chat">${I.chat}<span>Chat</span></button><button class="gbtn${H(s,'addBtn')}" data-a="sheet" aria-label="${t(N('Thêm vào giỏ hàng','Add to cart'))}">${I.cartT}<span>${t(N('Thêm vào giỏ','Add to cart'))}</span></button><button class="obtn" style="flex:1" data-a="sheet">${t(N('Mua ngay','Buy now'))}</button></div>`;
+ if(s.sheet)h+=`<div class="sheet"><div class="in"><div style="display:flex;gap:10px">${art('srm',90)}<div style="flex:1;align-self:end"><div class="or" style="font-size:18px">${v(104)}</div><div class="sm mut">${t(N('Kho','Stock'))}: 128</div></div><button data-a="close" style="border:0;background:none;font-size:22px;color:#999;align-self:start;width:40px;height:40px" aria-label="Close">×</button></div>
+  <div><div style="margin-bottom:6px">${t(N('Phân loại','Variant'))}</div><div style="display:flex;gap:8px">${['100ml','50ml'].map(x=>`<button class="chip${s.vr===x?' on':''}" data-a="vr" data-id="${x}">${x}</button>`).join('')}</div></div>
+  <div class="row"><span>${t(N('Số lượng','Quantity'))}</span><span class="qty"><button data-a="sq" data-d="-1" aria-label="-">−</button><span>${s.qty}</span><button data-a="sq" data-d="1" aria-label="+">+</button></span></div>
+  <button class="obtn${H(s,'sheetBtn')}" data-a="add" style="border-radius:2px">${t(N('Thêm vào Giỏ hàng','Add to Cart'))}</button></div></div>`;
+ if(s.toast)h+=`<div class="toast"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><div>${t(s.toast)}</div></div>`;
+ return h}
+function cart(s){
+ const {show,c}=cands(s);const g={};s.items.forEach(x=>{(g[P[x.id].s]=g[P[x.id].s]||[]).push(x)});
+ const allOn=s.items.length&&s.items.every(x=>x.sel);
+ let h=`<div class="nav"><button class="ib" data-a="back" aria-label="Back">${I.back}</button><h3>${t(N('Giỏ hàng','Shopping Cart'))} (${s.items.length})</h3><span class="sm" style="padding-right:10px">${t(N('Sửa','Edit'))}</span></div><div class="body">`;
+ Object.keys(g).forEach(sk=>{const items=g[sk],on=items.every(x=>x.sel),any=items.some(x=>x.sel);
+  h+=`<div class="card" style="padding:0"><div style="display:flex;align-items:center;padding:4px 12px 4px 0;border-bottom:1px solid #F2F2F2">${cbox(on,'tog',items[0].id,SHOPS[sk])}${I.shop}<span style="margin-left:6px;flex:1;font-weight:500">${SHOPS[sk]} ${chev}</span><span class="sm mut">${t(N('Sửa','Edit'))}</span></div>`+
+  items.map(x=>{const p=P[x.id];return `<div style="display:flex;gap:6px;padding:10px 12px 10px 0;align-items:center">${cbox(x.sel,'tog',x.id,t(N('Chọn','Select')))}${art(x.id,74)}<div style="flex:1;display:grid;gap:4px"><div style="line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${t(p.n)}</div><span class="var" style="justify-self:start">${t(N('Phân loại','Variant'))}: ${x.id==='srm'?s.vr:t(N('Mặc định','Default'))} ▾</span><div class="row"><span class="or">${v(p.p)}</span><span class="qty"><button data-a="q" data-id="${x.id}" data-d="-1" aria-label="-">−</button><span>${x.q}</span><button data-a="q" data-id="${x.id}" data-d="1" aria-label="+">+</button></span></div>${x.sg?`<button style="border:0;background:none;color:#757575;font-size:12px;justify-self:start;padding:0;min-height:24px" data-a="rm" data-id="${x.id}">${t(N('Bỏ món gợi ý','Remove suggestion'))}</button>`:''}</div></div>`}).join('')+
+  `<div class="fs" style="padding:8px 12px;border-top:1px solid #F2F2F2">${I.truck}<span>${!any?t(N('Miễn phí vận chuyển cho đơn từ ₫200.000','Free shipping on orders from ₫200,000')):c.free?t(N('Đơn này được miễn phí vận chuyển','This order ships free')):t(N(`Phí vận chuyển ₫${FEE}.000 · miễn phí cho đơn từ ₫200.000`,`Shipping ₫${FEE},000 · free from ₫200,000`))}</span></div></div>`});
+ if(s.planner&&c.sub){
+  if(c.free)h+=`<div class="card fs" style="font-size:13px">${I.truck}<span>${t(N(`Cả đơn được miễn ship, bạn đỡ ${v(c.base)} tiền ship.`,`The whole order ships free, you save ${v(c.base)} on shipping.`))}</span></div>`;
+  else if(show.length&&!s.dismiss){
+   if(!s.open)h+=`<button class="card${H(s,'planLine')}" data-a="open" style="border:0;text-align:left;display:flex;gap:10px;align-items:center;width:100%">${I.truck}<span style="flex:1"><span style="display:block">${t(N(`Có ${show.length} món bạn đã lưu có thể gom chung để được miễn ship`,`${show.length} items you saved could be bundled for free shipping`))}</span><span class="sm mut">${t(N(`Đơn đang ${v(c.sub)} · từ ₫200.000 được miễn ship`,`Order is ${v(c.sub)} · free shipping from ₫200,000`))}</span></span><span class="sm or">${t(N('Xem','View'))} ›</span></button>`;
+   else h+=`<div class="card" style="display:grid;gap:8px"><div><div style="font-weight:500">${t(N('Món bạn đã lưu có thể gom chung','Saved items you could bundle'))}</div><div class="sm mut">${t(N(`Đơn đang ${v(c.sub)}. Từ ₫200.000 cả đơn được miễn ship. Chỉ thêm nếu bạn thật sự cần.`,`Order is ${v(c.sub)}. From ₫200,000 the whole order ships free. Only add what you actually need.`))}</div></div>`+
+    show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,'sug-'+x.id)}" style="flex-wrap:wrap;border-color:#EEE">${art(x.id,46)}<div style="flex:1"><div style="line-height:1.3">${t(p.n)}</div><div style="display:flex;gap:6px;align-items:center;margin-top:2px"><span class="var">${t(SRC[p.src])}</span><span>${v(p.p)}</span></div></div><button class="addb" style="border-color:#BDBDBD;color:#222" data-a="sug" data-id="${x.id}">${t(N('Thêm','Add'))}</button><div class="sm mut" style="flex-basis:100%">${t(x.eff)}</div></div>`}).join('')+
+    `<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><button class="addb" style="border-color:#BDBDBD;color:#222;min-height:36px" data-a="fold">${t(N('Thu gọn','Collapse'))}</button><button class="addb" style="border-color:#BDBDBD;color:#222;min-height:36px" data-a="dis">${t(N('Không cần','Not needed'))}</button></div></div>`;
+  }
+ }
+ h+=`</div><div style="flex:none;background:#fff;border-top:1px solid #EEE">
+  <div class="line" style="border-top:0">${I.tkt}<span class="grow">Shopee Voucher</span><span class="sm mut">${t(N('Chọn hoặc nhập mã','Select or enter code'))}</span>${chev}</div>
+  <div class="${H(s,'cartShip')}${H(s,'cartFoot')}" style="display:flex;align-items:center;border-top:1px solid #F2F2F2;min-height:58px">${cbox(allOn,'all',null,t(N('Tất cả','All')))}<span style="font-size:13px">${t(N('Tất cả','All'))}</span><div style="flex:1;text-align:right;padding-right:8px"><div style="font-size:13px">${t(N('Tổng thanh toán','Total'))} <span class="or" style="font-size:16px;font-weight:500">${v(c.total)}</span></div><div class="sm ${c.free?'':'mut'}" style="${c.free?'color:#1B8A5A':''}">${c.sub?(c.free?t(N(`Phí ship ${v(c.base)} → ₫0`,`Shipping ${v(c.base)} → ₫0`)):t(N(`Đã gồm phí ship ${v(c.ship)}`,`Incl. ${v(c.ship)} shipping`))):''}</div></div>
+  <button class="obtn${H(s,'buyBtn')}" style="min-height:58px;padding:0 16px;${c.sub?'':'opacity:.5'}" data-a="co">${t(N('Mua hàng','Check out'))} (${c.n})</button></div></div>`;
+ return h}
+function co(s){const c=calc(s);
+ let h=`<div class="nav"><button class="ib" data-a="back" aria-label="Back">${I.back}</button><h3>${t(N('Thanh toán','Checkout'))}</h3></div><div class="body">
+ <div class="addr">${I.pin}<div style="flex:1"><div><b style="font-weight:500">Minh</b> <span class="mut">| (+84) 90x xxx xxx</span></div><div class="sm mut">${t(N('Ký túc xá khu B, Đông Hoà, Dĩ An, Bình Dương','Dorm B, Dong Hoa, Di An, Binh Duong'))}</div></div>${chev}</div>`;
+ c.shops.forEach(sk=>{const its=c.sel.filter(x=>P[x.id].s===sk),sub=its.reduce((a,x)=>a+P[x.id].p*x.q,0);
+  h+=`<div class="card" style="padding:0"><div style="display:flex;gap:6px;align-items:center;padding:10px 12px;font-weight:500">${I.shop}${SHOPS[sk]}</div>`+its.map(x=>`<div style="display:flex;gap:10px;padding:8px 12px;background:#FAFAFA">${art(x.id,56)}<div style="flex:1"><div style="line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden">${t(P[x.id].n)}</div><div class="sm mut">${x.id==='srm'?s.vr:t(N('Mặc định','Default'))}</div><div class="row"><span>${v(P[x.id].p)}</span><span class="mut">x${x.q}</span></div></div></div>`).join('')+
+  `<div class="line"><span class="grow">${t(N('Lời nhắn cho Shop','Message for seller'))}</span><span class="sm mut">${t(N('Để lại lời nhắn','Leave a message'))}</span>${chev}</div>
+  <div class="line${H(s,'coShip')}" style="background:#F4FBFA;align-items:flex-start;flex-direction:column;gap:2px"><div class="row" style="width:100%"><span style="color:#26AA99">${t(N('Phương thức vận chuyển','Shipping option'))}</span><span class="sm" style="color:#26AA99">${t(N('Xem tất cả','See all'))} ›</span></div><div class="row" style="width:100%"><span>${t(N('Nhanh','Standard'))}</span><span>${c.free?`<span class="strike">${v(FEE)}</span><span class="or">₫0</span>`:v(FEE)}</span></div><div class="sm mut">${t(N('Nhận hàng vào 15 Th12 - 17 Th12','Delivered Dec 15 - 17'))}</div>${c.free?`<div class="fs">${I.truck}${t(N('Được miễn phí vận chuyển nhờ cả đơn đủ ₫200.000','Free shipping: the whole order reached ₫200,000'))}</div>`:''}</div>
+  <div class="line" style="justify-content:flex-end">${t(N(`Tổng số tiền (${its.reduce((a,x)=>a+x.q,0)} sản phẩm):`,`Order total (${its.reduce((a,x)=>a+x.q,0)} items):`))} <span class="or">${v(sub+(c.free?0:FEE))}</span></div></div>`});
+ h+=`<div class="line">${I.tkt}<span class="grow">Shopee Voucher</span><span class="sm mut">${t(N('Chọn hoặc nhập mã','Select or enter code'))}</span>${chev}</div>
+ <div class="line">${I.cash}<span class="grow">${t(N('Phương thức thanh toán','Payment method'))}</span><span class="sm">${t(N('Thanh toán khi nhận hàng','Cash on delivery'))}</span>${chev}</div>
+ <div class="card" style="display:grid;gap:6px"><b style="font-weight:500">${t(N('Chi tiết thanh toán','Payment details'))}</b>
+ <div class="row sm"><span class="mut">${t(N('Tổng tiền hàng','Merchandise subtotal'))}</span><span>${v(c.sub)}</span></div>
+ <div class="row sm"><span class="mut">${t(N('Tổng tiền phí vận chuyển','Shipping subtotal'))}</span><span>${v(c.base)}</span></div>
+ ${c.free?`<div class="row sm"><span class="mut">${t(N('Giảm giá phí vận chuyển','Shipping discount'))}</span><span class="or">-${v(c.base)}</span></div>`:''}
+ <div class="row"><span>${t(N('Tổng thanh toán','Total payment'))}</span><span class="or" style="font-size:16px">${v(c.total)}</span></div></div></div>
+ <div class="btm" style="justify-content:flex-end;align-items:center;gap:10px;padding-left:12px"><div style="text-align:right"><div>${t(N('Tổng thanh toán','Total'))} <span class="or" style="font-size:16px;font-weight:500">${v(c.total)}</span></div>${c.free?`<div class="sm or">${t(N('Tiết kiệm','Saved'))} ${v(c.base)}</div>`:''}</div><button class="obtn" style="min-height:56px;padding:0 22px" data-a="place">${t(N('Đặt hàng','Place Order'))}</button></div>`;
+ return h}
+function done(s){const p=s.placed;return `<div class="${H(s,'done')}" style="flex:1;display:flex;flex-direction:column"><div style="background:#EE4D2D;color:#fff;padding:36px 18px 26px;text-align:center;display:grid;gap:8px;justify-items:center"><div style="width:64px;height:64px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><div style="font-size:18px;font-weight:500">${t(N('Đặt hàng thành công','Order placed'))}</div><div class="sm" style="opacity:.92">${t(N('Đơn sẽ được giao trong 2–3 ngày','Your order arrives in 2–3 days'))}</div><div style="display:flex;gap:8px;margin-top:6px"><button style="border:1px solid #fff;background:none;color:#fff;padding:8px 18px;border-radius:2px" data-a="restart">${t(N('Trang chủ','Home'))}</button><button style="border:1px solid #fff;background:none;color:#fff;padding:8px 18px;border-radius:2px">${t(N('Đơn mua','My orders'))}</button></div></div>
+ <div class="card" style="margin-top:8px;display:grid;gap:6px"><div class="row"><span class="mut">${p.n} ${t(N('sản phẩm','items'))}</span><span class="or" style="font-size:16px">${v(p.total)}</span></div>${p.saved?`<div style="background:#E8F7EF;color:#1B8A5A;border-radius:4px;padding:8px;text-align:center;font-weight:500">${t(N(`Bạn đỡ được ${v(p.saved)} tiền ship`,`You saved ${v(p.saved)} on shipping`))}</div>`:''}</div></div>`}
+function leave(s){return `<div class="${H(s,'leave')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#ECEDF1;padding:24px"><div style="display:grid;gap:12px;justify-items:center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><div style="font-size:18px;font-weight:700">${t(N('Minh thoát khỏi giỏ hàng','Minh leaves the cart'))}</div><div class="mut">${t(N('Đang so giá trên một app khác…','Comparing prices on another app…'))}</div></div></div>`}
+function lost(s){return `<div class="${H(s,'lost')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#fff;padding:24px"><div style="display:grid;gap:12px;justify-items:center"><div style="width:72px;height:72px;border-radius:50%;background:#ECEDF1;display:grid;place-items:center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="font-size:20px;font-weight:700">${t(N('Shopee mất đơn','Shopee loses the order'))}</div><div class="mut">${t(N('Giỏ ₫104.000 bị bỏ lại','A ₫104,000 cart left behind'))}</div></div></div>`}
+const screen=s=>s.scr==='pdp'?pdp(s):s.scr==='cart'?cart(s):s.scr==='co'?co(s):s.scr==='done'?done(s):s.scr==='leave'?leave(s):lost(s);
+
+/* ---------- impact ---------- */
+const BK=[[N('Được freeship','Free shipping'),61.9,0,0],[N('Ship 10–15% tiền hàng','Ship 10–15% of items'),49.4,.1,.15],[N('Ship 15–20%','Ship 15–20%'),46.9,.15,.2],[N('Ship 20–30%','Ship 20–30%'),32.3,.2,.3],[N('Ship 30–50%','Ship 30–50%'),29.3,.3,.5],[N('Ship trên 50%','Ship over 50%'),14.4,.5,99]];
+function impact(){
+ $('impH').textContent=t(N('Nếu nhân câu chuyện của Minh lên toàn bộ người mua 18–24','If Minh\'s story scales to every 18–24 shopper'));
+ $('nums').innerHTML=[[N('40,2% → 43–45%','40.2% → 43–45%'),N('tỷ lệ giỏ hàng đi tới thanh toán của nhóm 18–24 (mục tiêu)','of 18–24 carts reaching checkout (target)')],[N('+11,7k đến 20,4k','+11.7k to 20.4k'),N('đơn mỗi tháng giữ lại được (ước tính)','orders kept per month (estimate)')],[N('≤ 5,9%','≤ 5.9%'),N('tỷ lệ huỷ trong 24 giờ không được tăng, để chắc đơn đến từ nhu cầu thật','24-hour cancellations must not rise, so orders come from real need')]].map(x=>`<div><b>${t(x[0])}</b><span>${t(x[1])}</span></div>`).join('');
+ $('whyH').textContent=t(N('Vì sao tin được: phí ship càng chiếm ít trong tiền hàng, người trẻ càng ít bỏ giỏ','Why we believe it: the smaller shipping is relative to the items, the fewer young shoppers abandon'));
+ const c=calc(SB),r=SB.scr==='pdp'?24/104:(c.sub?c.ship/c.sub:0);
+ $('bars').innerHTML=BK.map(b=>{const me=b[2]===0?r===0:r>b[2]&&r<=b[3];return `<div class="${me?'me':''}"><span>${t(b[0])}</span><i style="width:${b[1]/65*100}%"></i><span>${pc(b[1])}%</span></div>`}).join('');
+ $('whyS').textContent=t(N(`Thanh màu cam là giỏ hiện tại của Minh ở điện thoại bên phải (phí ship bằng ${Math.round(r*100)}% tiền hàng). Tỷ lệ giỏ đi tới thanh toán, nhóm 18–24, case dataset (mô phỏng), Sheet 2, 836 giỏ, tháng 9–11/2026. Đây là tương quan; mục tiêu sẽ được kiểm chứng bằng A/B test.`,`The orange bar is Minh's current cart on the right phone (shipping = ${Math.round(r*100)}% of items). Cart-to-checkout rate, 18–24, case dataset (simulated), Sheet 2, 836 carts, Sep–Nov 2026. Correlation only; targets will be tested with an A/B test.`));
+ $('detS').textContent=t(N('Cho người muốn xem kỹ: luật gợi ý và dữ liệu ghi nhận','For a closer look: suggestion rules and tracked events'));
+ $('rulH').textContent=t(N('Luật gợi ý','Suggestion rules'));
+ $('rul').innerHTML=[N('Chỉ hiện khi giỏ dưới ₫200.000 và đang phải trả ship','Only when the cart is under ₫200,000 and paying shipping'),N('Nguồn: món chưa chọn trong giỏ → đã lưu, đã thích → đồ mua lại từ 2 lần','Sources: unselected cart items → saved, liked → items rebought 2+ times'),N('Còn hàng, giá không vượt khoảng còn thiếu + 50k','In stock, price within the gap + 50k'),N('Cùng shop: được gợi ý vì không thêm phí ship. Khác shop: chỉ khi đưa cả giỏ tới ₫200.000','Same shop: allowed, adds no fee. Other shop: only if the whole cart reaches ₫200,000'),N('Mặc định thu gọn thành 1 dòng dưới giỏ, chỉ mở khi người dùng bấm. Tối đa 3 món; bấm "Không cần" 2 lần thì ẩn 7 ngày','Folded into one line below the cart by default, opens only when tapped. Max 3 items; two "Not needed" hide it for 7 days'),N('Không bao giờ gợi ý món chưa từng tương tác hay hàng quảng cáo','Never items with no prior interaction, never ads')].map(x=>`<li>${t(x)}</li>`).join('');
+ $('evH').textContent=t(N('Dữ liệu ghi nhận ở điện thoại bên phải','Events from the right-hand phone'));
+ $('ev').innerHTML=SB.ev.slice().reverse().map(e=>`<div><code>${e.name}</code> · ${t(e.d)}</div>`).join('');
+}
+
+/* ---------- runtime ---------- */
+function build(){SA=init(false,st.pool);SB=init(true,st.pool);for(let i=0;i<=step;i++){const d=st.steps[i];d.A&&d.A(SA);d.B&&d.B(SB)}}
+function go(id,s){if(id)st=ST.find(x=>x.id===id);step=s;mode='guide';build();render()}
+function render(){
+ document.documentElement.lang=L;$('lvi').setAttribute('aria-pressed',L==='vi');$('len').setAttribute('aria-pressed',L==='en');
+ $('sub').textContent='Prototype · Order Conversion · H4TF PMA 2026 · Team WILDCARD';
+ $('hero').innerHTML=t(N('Minh cần một tuýp sữa rửa mặt. Hôm nay, phí ship làm Minh bỏ giỏ. Với <b>Free-ship Planner</b>, Minh mua đủ thứ mình cần ngay trên Shopee.','Minh needs a cleanser. Today, shipping makes Minh abandon the cart. With <b>Free-ship Planner</b>, Minh gets what they need, right on Shopee.'));
+ $('tabs').innerHTML=ST.map(x=>`<button data-st="${x.id}" aria-pressed="${x===st}">${t(x.name)}</button>`).join('');
+ const d=st.steps[step];
+ $('kick').textContent=mode==='free'?t(N('Tự thao tác','Free play')):`${t(N('Bước','Step'))} ${step+1} · ${t(d.k)}`;
+ $('stitle').textContent=mode==='free'?t(N('Bấm thử cả hai điện thoại như một người dùng thật','Tap both phones like a real shopper')):t(d.h);
+ $('labA').textContent=t(N('Shopee hôm nay','Shopee today'));$('labB').textContent=t(N('Có Free-ship Planner','With Free-ship Planner'));
+ $('scrA').innerHTML=screen(SA);$('scrB').innerHTML=screen(SB);
+ $('thA').textContent=mode==='free'?'…':t(d.a);$('thB').textContent=mode==='free'?'…':t(d.b);
+ $('tap').textContent=t(N('Cả hai điện thoại đều bấm được: chọn phân loại, thêm vào giỏ, thêm hoặc bỏ món, mua hàng, đặt hàng.','Both phones are live: pick a variant, add to cart, add or remove items, check out, place the order.'));
+ const last=mode==='guide'&&step===st.steps.length-1;$('res').hidden=!last;
+ if(last){$('rA1').textContent=t(N('Shopee hôm nay','Shopee today'));$('rA2').textContent=t(st.res.a);$('rA3').textContent=t(st.res.a3);$('rB1').textContent=t(N('Có Free-ship Planner','With Free-ship Planner'));$('rB2').textContent=t(st.res.b);$('rB3').textContent=t(st.res.b3)}
+ $('prev').textContent=t(N('‹ Bước trước','‹ Previous'));$('next').textContent=t(N('Bước sau ›','Next ›'));
+ $('play').textContent=timer?t(N('❚❚ Tạm dừng','❚❚ Pause')):t(N('▶ Tự chạy','▶ Play'));$('play').classList.toggle('on',!!timer);
+ $('reset').textContent=t(N('Xem lại','Restart'));
+ $('cnt').textContent=mode==='free'?'—':`${step+1} / ${st.steps.length}`;
+ $('prev').disabled=mode==='guide'&&step===0;$('next').disabled=mode==='guide'&&step===st.steps.length-1&&!timer;
+ $('disc').textContent=t(N('Dự án học tập của Team WILDCARD cho H4TF PMA 2026, không liên kết với Shopee và không phải ứng dụng thật. Tên shop, sản phẩm, đánh giá, địa chỉ và giá là ví dụ minh hoạ. Phí ship ₫24.000, ngưỡng freeship ₫200.000 và các tỷ lệ lấy theo case dataset của đề. Mục tiêu và số đơn là ước tính của nhóm, cần A/B test.','Student project by Team WILDCARD for H4TF PMA 2026, not affiliated with Shopee and not a real app. Shops, products, ratings, address and prices are illustrative. The ₫24,000 fee, ₫200,000 threshold and rates come from the case dataset. Targets and order counts are team estimates pending an A/B test.'));
+ impact();
+ document.querySelectorAll('.app .hl,.app .hlg').forEach(el=>{const bd=el.closest('.body');if(bd){const r=el.getBoundingClientRect(),q=bd.getBoundingClientRect();if(r.bottom>q.bottom||r.top<q.top)bd.scrollTop+=r.top-q.top-60}});
+}
+function stop(){clearInterval(timer);timer=null}
+function adv(){if(mode==='free'||step>=st.steps.length-1){stop();render();return}step++;build();render();if(step===st.steps.length-1){stop();render()}}
+function onTap(S){return e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+ if(a==='restart'){stop();go(null,0);return}
+ if(mode==='guide'){mode='free';stop()}
+ if(a==='q')A.q(S,id,+b.dataset.d);else if(a==='sq')A.sq(S,+b.dataset.d);else if(id)A[a](S,id);else A[a](S);
+ if(a==='add')setTimeout(()=>{S.toast=null;render()},1300);
+ render()}}
+$('scrA').addEventListener('click',e=>onTap(SA)(e));$('scrB').addEventListener('click',e=>onTap(SB)(e));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stop();go(b.dataset.st,0)}});
+$('prev').onclick=()=>{stop();go(null,mode==='free'?0:Math.max(0,step-1))};
+$('next').onclick=()=>{stop();if(mode==='free')go(null,0);else adv()};
+$('play').onclick=()=>{if(timer){stop();render();return}if(mode==='free'||step===st.steps.length-1)go(null,0);timer=setInterval(adv,3800);render()};
+$('reset').onclick=()=>{stop();go(null,0)};
+$('lvi').onclick=()=>{L='vi';render()};$('len').onclick=()=>{L='en';render()};
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+go('reach',0);
+}
+</script>
+</body>
+</html>
