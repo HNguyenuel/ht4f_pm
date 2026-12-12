@@ -8,186 +8,263 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#F5F6F8;--panel:#FFFFFF;--ink:#0F172A;--body:#334155;--mute:#64748B;--line:#E2E8F0;
+ --bg:#F4F6F9;--panel:#FFFFFF;--ink:#0F172A;--body:#334155;--mute:#64748B;--line:#E2E8F0;
  --or:#EE4D2D;--or2:#C2410C;--soft:#FFF5F2;--navy:#0D2146;--green:#15803D;--green-bg:#ECFDF5;
  --blue:#1D4ED8;--blue-bg:#EFF6FF;--red:#B91C1C;--red-bg:#FEF2F2;
 }
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.42 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== COMPACT TOP NAVIGATION BAR ===== */
-.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(13,33,70,.18)}
-.topbar .in{max-width:1380px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px}
-.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--or);flex:none}
-.brand strong{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.brand span{font-size:12px;color:#94A3B8;border-left:1px solid #2A3F6E;padding-left:10px}
+/* ===== SLIM STICKY TOPBAR WITH SMOOTH-SCROLL SECTION ANCHORS (SINGLE PAGE) ===== */
+.topbar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px rgba(13,33,70,.16)}
+.topbar .in{max-width:1380px;margin:auto;padding:7px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--or);flex:none}
+.brand strong{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:11.5px;color:#94A3B8;border-left:1px solid #2A3F6E;padding-left:9px}
 
-.view-tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px}
-.view-tabs button{border:0;background:transparent;color:#CBD5E1;padding:7px 15px;border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .15s}
-.view-tabs button[aria-selected=true]{background:var(--or);color:#fff}
-.view-tabs .pill-cnt{background:rgba(255,255,255,.22);padding:1px 6px;border-radius:99px;font-size:11px;font-weight:700}
+.nav-anchors{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:3px;border-radius:999px}
+.nav-anchors a{text-decoration:none;color:#CBD5E1;padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;transition:all .15s}
+.nav-anchors a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-anchors a.act{background:var(--or);color:#fff}
+.nav-anchors .pill-cnt{background:rgba(255,255,255,.22);padding:0 6px;border-radius:99px;font-size:10.5px;font-weight:700}
 
+.top-right{display:flex;align-items:center;gap:8px}
+.help-btn{background:rgba(255,255,255,.12);border:1px solid #3B5282;color:#E2E8F0;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:all .15s}
+.help-btn:hover{background:rgba(255,255,255,.22);color:#fff}
 .lang{display:flex;border:1px solid #33456F;border-radius:999px;overflow:hidden}
-.lang button{background:transparent;border:0;color:#CBD5E1;padding:5px 11px;font-size:12px;font-weight:600}
+.lang button{background:transparent;border:0;color:#CBD5E1;padding:4px 10px;font-size:11.5px;font-weight:600}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 
-/* ===== MAIN SHELL ===== */
-main{max-width:1380px;margin:0 auto;padding:10px 18px 18px}
-.view[hidden]{display:none!important}
+/* ===== BAND 1: FULL-SCREEN DEMO STAGE (100% FITS 1 LAPTOP VIEWPORT, ZERO SCROLLING) ===== */
+.band-demo{background:var(--bg);border-bottom:1px solid #DCE3EC;padding:6px 18px 8px;scroll-margin-top:46px}
+.wrap{max-width:1380px;margin:0 auto}
 
-/* ===== SUB-BAR: SCENARIOS + STEP CONTROLS (SINGLE CLEAN ROW) ===== */
-.subbar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sc-tabs{display:flex;flex-wrap:wrap;gap:6px}
-.sc-tabs button{border:1px solid var(--line);background:#F8FAFC;color:var(--body);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600;transition:all .15s}
+/* Single compact row: Scenario pills + HIGH-CONTRAST Judge Control Dock */
+.subbar{background:var(--panel);border:1px solid #CBD5E1;border-radius:13px;padding:6px 10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.sc-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);margin-right:2px}
+.sc-tabs button{border:1px solid #CBD5E1;background:#F8FAFC;color:var(--body);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;transition:all .15s}
+.sc-tabs button:hover{border-color:#94A3B8;background:#fff}
 .sc-tabs button[aria-pressed=true]{background:var(--soft);border-color:var(--or);color:var(--or2);font-weight:700}
 
-.step-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.step-ctl button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:600}
-.step-ctl button.pri{background:var(--or);border-color:var(--or);color:#fff}
+/* Elevated high-contrast Walkthrough Dock so Prev / Next / Auto / Reset pop immediately */
+.step-ctl{display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#EDF2F7;border:1px solid #CBD5E1;padding:3px 6px;border-radius:999px}
+.ctl-lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#475569;padding:0 4px 0 6px}
+.step-ctl button{border:1px solid #94A3B8;background:#fff;color:var(--navy);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;transition:all .15s}
+.step-ctl button:hover:not(:disabled){border-color:var(--navy);background:#F8FAFC}
+.step-ctl button.pri{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 2px 6px rgba(238,77,45,.28)}
+.step-ctl button.pri:hover:not(:disabled){background:#D93E20}
+.step-ctl button.auto-btn{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(13,33,70,.24)}
+.step-ctl button.auto-btn:hover{background:#183366}
+.step-ctl button.auto-btn.playing{background:#15803D;border-color:#15803D}
 .step-ctl button:disabled{opacity:.38;cursor:not-allowed}
-.step-dots{display:flex;align-items:center;gap:5px;padding:0 6px}
-.step-dots button{width:24px;height:24px;padding:0;border-radius:50%;font-size:11.5px;font-weight:700;border:1px solid var(--line);background:#F8FAFC;color:var(--mute)}
+.step-dots{display:flex;align-items:center;gap:3px;padding:0 2px}
+.step-dots button{width:22px;height:22px;padding:0;border-radius:50%;font-size:11px;font-weight:700;border:1px solid #CBD5E1;background:#fff;color:var(--mute)}
 .step-dots button.cur{background:var(--navy);border-color:var(--navy);color:#fff}
 .step-dots button.done{background:var(--soft);border-color:#FDBA74;color:var(--or2)}
 
-.step-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:0 4px}
-.step-banner .left{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.step-banner .k{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--or);background:var(--soft);padding:3px 9px;border-radius:999px}
-.step-banner h2{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
-.step-banner .hint{font-size:12px;color:var(--mute)}
+/* Step Headline + Dedicated Judge Action Cue Strip (Separated cleanly from Thảo's thought column!) */
+.step-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;padding:5px 10px;background:#fff;border:1px solid var(--line);border-radius:11px;flex-wrap:wrap}
+.step-banner .left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step-banner .k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--or);background:var(--soft);border:1px solid #FED7AA;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.step-banner h1{margin:0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
 
-/* ===== HORIZONTAL STAGE: [PERSONA A] [PHONE A]  VS  [PHONE B] [PERSONA B] ===== */
-.stage{display:grid;grid-template-columns:255px 330px 330px 255px;justify-content:center;gap:16px;align-items:start}
-@media(max-width:1240px){.stage{grid-template-columns:minmax(200px,1fr) 315px 315px minmax(200px,1fr);gap:12px}}
+.judge-cue{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink);background:linear-gradient(90deg,#FFF7F4,#FFFFFF);border:1.5px solid #FDBA74;border-radius:999px;padding:3px 11px}
+.judge-cue .jc-tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--or);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.judge-cue.done-state{background:linear-gradient(90deg,#ECFDF5,#FFFFFF);border-color:#86EFAC}
+.judge-cue.done-state .jc-tag{background:var(--green)}
+.judge-cue.free-state{background:linear-gradient(90deg,#EFF6FF,#FFFFFF);border-color:#93C5FD;color:var(--navy)}
+.judge-cue.free-state .jc-tag{background:var(--blue)}
+.judge-cue button{border:0;background:var(--navy);color:#fff;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.judge-cue button:hover{background:#183366}
+
+/* ===== FIRST-LOAD JUDGE WELCOME QUICK-START MODAL ===== */
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(13,33,70,.56);backdrop-filter:blur(3px);display:grid;place-items:center;padding:18px}
+.modal-bg[hidden]{display:none!important}
+.modal{background:#fff;border-radius:20px;max-width:650px;width:100%;padding:24px 26px 22px;box-shadow:0 28px 60px -16px rgba(13,33,70,.45);border:1px solid #E2E8F0;position:relative;display:grid;gap:14px}
+.modal-close{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#F8FAFC;color:#475569;font-size:18px;display:grid;place-items:center}
+.modal-close:hover{background:#E2E8F0;color:var(--ink)}
+.modal .m-eye{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--or2)}
+.modal .m-eye .dot{width:8px;height:8px;border-radius:50%;background:var(--or)}
+.modal h2{margin:0;font-size:21px;font-weight:800;color:var(--navy);line-height:1.22}
+.modal .m-sub{margin:0;font-size:13.5px;color:var(--body);line-height:1.45}
+.m-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:560px){.m-grid{grid-template-columns:1fr}}
+.m-sc{text-align:left;border:1.5px solid var(--line);background:#F8FAFC;border-radius:12px;padding:10px 12px;display:grid;gap:2px;transition:all .15s}
+.m-sc:hover{border-color:var(--or);background:var(--soft)}
+.m-sc b{font-size:13px;color:var(--navy)}
+.m-sc span{font-size:12px;color:var(--mute);line-height:1.35}
+.m-how{background:#F1F5F9;border-radius:11px;padding:10px 13px;font-size:12.5px;color:var(--body);display:flex;align-items:center;gap:10px;line-height:1.4}
+.m-how b{color:var(--navy)}
+.m-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;padding-top:4px}
+.m-btn-pri{background:var(--or);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:800;box-shadow:0 6px 16px rgba(238,77,45,.32);display:inline-flex;align-items:center;gap:7px}
+.m-btn-pri:hover{background:#D93E20}
+.m-btn-sec{background:#fff;color:var(--navy);border:1.5px solid #CBD5E1;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:700}
+.m-btn-sec:hover{border-color:var(--navy);background:#F8FAFC}
+
+/* ===== HORIZONTAL 4-COLUMN STAGE: [THẢO A] [PHONE A]  VS  [PHONE B] [THẢO B + ACTION CUE] ===== */
+.stage{display:grid;grid-template-columns:265px 312px 312px 265px;justify-content:center;gap:16px;align-items:start}
+@media(max-width:1240px){.stage{grid-template-columns:minmax(205px,1fr) 300px 300px minmax(205px,1fr);gap:12px}}
 @media(max-width:1060px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}.col-info-a{order:3}.col-info-b{order:4}}
 @media(max-width:700px){.stage{grid-template-columns:1fr}.col-info-a{order:2}.col-phone-b{order:3}.col-info-b{order:4}}
 
-.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
-.plab{font-weight:800;font-size:12.5px;border-radius:999px;padding:4px 14px;letter-spacing:.01em}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.plab{font-weight:800;font-size:12px;border-radius:999px;padding:3px 13px;letter-spacing:.01em;display:inline-flex;align-items:center;gap:6px}
 .plab.a{background:#E2E8F0;color:#475569}
 .plab.b{background:var(--or);color:#fff}
-.phone{width:100%;max-width:330px;height:590px;border-radius:36px;background:#181C24;padding:8px;box-shadow:0 18px 36px -18px rgba(13,33,70,.42)}
+.plab .live-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* Responsive viewport-locked phone height so 100% of phone + bottom CTA + scroll cue fits inside 1366x768 & 1440x900! */
+.phone{width:100%;max-width:312px;height:clamp(450px,calc(100vh - 222px),518px);border-radius:32px;background:#181C24;padding:7px;box-shadow:0 16px 32px -16px rgba(13,33,70,.38)}
 .phone.a{background:#64748B}
 
-/* Persona & Live State Side Panels (Horizontally aligned with each phone!) */
-.side-panel{display:flex;flex-direction:column;gap:10px;padding-top:34px}
-.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;position:relative}
+/* Horizontal Side Panels with Directional Connector Arrows */
+.side-panel{display:flex;flex-direction:column;gap:9px;padding-top:28px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 13px;position:relative}
 .pcard.b{border-color:#FDBA74;background:#FFFDFC}
-.pcard .who{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.avatar{width:30px;height:30px;border-radius:50%;background:#FFE3D9;color:var(--or2);font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+/* Pointer arrows linking each Persona card straight to its Phone */
+@media(min-width:1061px){
+ .pcard.a::after{content:"";position:absolute;right:-7px;top:24px;width:12px;height:12px;background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:rotate(45deg)}
+ .pcard.b::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:#FFFDFC;border-left:1px solid #FDBA74;border-bottom:1px solid #FDBA74;transform:rotate(45deg)}
+}
+.pcard .who{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.avatar{width:28px;height:28px;border-radius:50%;background:#FFE3D9;color:var(--or2);font-weight:800;font-size:12.5px;display:grid;place-items:center;flex:none}
 .pcard.a .avatar{background:#E2E8F0;color:#475569}
 .pcard .who b{display:block;font-size:12.5px;color:var(--ink)}
 .pcard .who small{display:block;font-size:11px;color:var(--mute)}
-.pcard .quote{font-size:13.5px;line-height:1.48;color:var(--ink);margin:0}
+.pcard .quote{font-size:13px;line-height:1.45;color:var(--ink);margin:0}
 
 /* Live Cart Snapshot inside side panel */
-.snap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:7px}
-.snap .sh{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
-.snap .srow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--body)}
+.snap{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:10px 13px;display:grid;gap:6px}
+.snap .sh{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.snap .srow{display:flex;justify-content:space-between;font-size:12px;color:var(--body)}
 .snap .srow strong{color:var(--ink)}
-.snap .stotal{border-top:1px solid var(--line);padding-top:6px;display:flex;justify-content:space-between;font-size:13.5px;font-weight:800}
+.snap .stotal{border-top:1px solid var(--line);padding-top:5px;display:flex;justify-content:space-between;font-size:13px;font-weight:800}
 .snap .stotal .or{color:var(--or)}
-.sbadge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+.sbadge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
 .sbadge.free{background:var(--green-bg);color:var(--green)}
 .sbadge.ok{background:var(--blue-bg);color:var(--blue)}
 .sbadge.warn{background:var(--red-bg);color:var(--red)}
 .sbadge.neu{background:#F1F5F9;color:#475569}
 
 /* Outcome Card right inside side panel on final step */
-.outcome{border-radius:14px;padding:13px 14px;display:grid;gap:4px}
+.outcome{border-radius:13px;padding:11px 13px;display:grid;gap:3px}
 .outcome[hidden]{display:none!important}
 .outcome.a{background:#F1F5F9;border:1px solid #CBD5E1}
 .outcome.b{background:var(--navy);color:#fff}
-.outcome small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.78}
-.outcome .big{font-size:17px;font-weight:800;line-height:1.2}
+.outcome small{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.outcome .big{font-size:15.5px;font-weight:800;line-height:1.2}
 .outcome.b .big{color:#FF8A65}
-.outcome p{margin:3px 0 0;font-size:12.5px;line-height:1.4;opacity:.92}
+.outcome p{margin:2px 0 0;font-size:12px;line-height:1.38;opacity:.92}
 
-/* ===== MOBILE APP UI INSIDE PHONE ===== */
-.app{height:100%;border-radius:30px;overflow:hidden;background:#F5F5F5;color:#222;display:flex;flex-direction:column;position:relative;font:12.5px/1.38 Roboto,"Be Vietnam Pro",Arial,sans-serif}
+/* Subtle bottom scroll cue separating Demo Stage from Supporting Sections */
+.scroll-cue{display:flex;justify-content:center;margin-top:6px}
+.scroll-cue a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;transition:all .15s}
+.scroll-cue a:hover{color:var(--or2);border-color:#FDBA74;background:var(--soft)}
+
+/* ===== MOBILE APP UI INSIDE PHONE (ALL APPROVED UX INTACT) ===== */
+.app{height:100%;border-radius:26px;overflow:hidden;background:#F5F5F5;color:#222;display:flex;flex-direction:column;position:relative;font:12px/1.35 Roboto,"Be Vietnam Pro",Arial,sans-serif}
 .app button{font-family:inherit}
-.nav{height:44px;flex:none;background:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;border-bottom:1px solid #EEE}
-.nav .ib{width:36px;height:36px;border:0;background:none;display:grid;place-items:center;position:relative}
-.nav h3{margin:0;font-size:15px;font-weight:500;flex:1}
-.badge{position:absolute;top:2px;right:2px;background:#EE4D2D;color:#fff;border:1.5px solid #fff;border-radius:99px;font-size:9.5px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 3px}
-.body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
-.card{background:#fff;padding:10px 11px}
-.or{color:#EE4D2D}.mut{color:#757575}.sm{font-size:11.5px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.line{display:flex;align-items:center;gap:7px;padding:10px 11px;background:#fff;border-top:1px solid #F2F2F2;font-size:12.5px}
+.nav{height:40px;flex:none;background:#fff;display:flex;align-items:center;gap:4px;padding:0 6px;border-bottom:1px solid #EEE}
+.nav .ib{width:34px;height:34px;border:0;background:none;display:grid;place-items:center;position:relative}
+.nav h3{margin:0;font-size:14.5px;font-weight:500;flex:1}
+.badge{position:absolute;top:2px;right:2px;background:#EE4D2D;color:#fff;border:1.5px solid #fff;border-radius:99px;font-size:9px;min-width:15px;height:15px;display:grid;place-items:center;padding:0 3px}
+.body{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.card{background:#fff;padding:8px 10px}
+.or{color:#EE4D2D}.mut{color:#757575}.sm{font-size:11px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.line{display:flex;align-items:center;gap:7px;padding:8px 10px;background:#fff;border-top:1px solid #F2F2F2;font-size:12px}
 .line .grow{flex:1}
 .chev{color:#BDBDBD}
-.btm{flex:none;background:#fff;border-top:1px solid #EEE;display:flex;align-items:stretch;min-height:48px}
-.obtn{background:#EE4D2D;color:#fff;border:0;font-size:13.5px;font-weight:500;padding:0 15px;min-height:46px}
-.gbtn{background:#fff;border:0;display:grid;place-items:center;font-size:10.5px;color:#26AA99;padding:4px 12px;border-right:1px solid #EEE}
-.cb{width:18px;height:18px;border-radius:3px;border:1.5px solid #BDBDBD;display:grid;place-items:center;flex:none;background:#fff;padding:0}
+.btm{flex:none;background:#fff;border-top:1px solid #EEE;display:flex;align-items:stretch;min-height:44px}
+.obtn{background:#EE4D2D;color:#fff;border:0;font-size:13px;font-weight:500;padding:0 13px;min-height:44px}
+.gbtn{background:#fff;border:0;display:grid;place-items:center;font-size:10px;color:#26AA99;padding:3px 11px;border-right:1px solid #EEE}
+.cb{width:17px;height:17px;border-radius:3px;border:1.5px solid #BDBDBD;display:grid;place-items:center;flex:none;background:#fff;padding:0}
 .cb.on{background:#EE4D2D;border-color:#EE4D2D}
-.cbw{width:36px;height:36px;border:0;background:none;display:grid;place-items:center;flex:none;padding:0}
+.cbw{width:32px;height:32px;border:0;background:none;display:grid;place-items:center;flex:none;padding:0}
 .qty{display:flex;border:1px solid #DDD;border-radius:2px}
-.qty button{width:25px;height:25px;border:0;background:#fff;font-size:14px;color:#555}
-.qty span{width:30px;text-align:center;line-height:25px;border-left:1px solid #DDD;border-right:1px solid #DDD}
-.var{display:inline-flex;gap:4px;align-items:center;background:#F5F5F5;color:#757575;font-size:10.5px;padding:2px 6px;border-radius:2px}
-.tier{display:inline-flex;gap:4px;align-items:center;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px}
+.qty button{width:23px;height:23px;border:0;background:#fff;font-size:13px;color:#555}
+.qty span{width:26px;text-align:center;line-height:23px;border-left:1px solid #DDD;border-right:1px solid #DDD}
+.var{display:inline-flex;gap:3px;align-items:center;background:#F5F5F5;color:#757575;font-size:10px;padding:2px 6px;border-radius:2px}
+.tier{display:inline-flex;gap:4px;align-items:center;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px}
 .tier.t1{background:#E8F7EF;color:#147A4B}
 .tier.t2{background:#EEF3FF;color:#1D4ED8}
-.ratio-pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px}
+.ratio-pill{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px}
 .ratio-pill.ok{background:#EEF3FF;color:#1D4ED8}
 .ratio-pill.free{background:#E8F7EF;color:#147A4B}
 .th{border-radius:4px;display:grid;place-items:center;flex:none;overflow:hidden}
 .strike{text-decoration:line-through;color:#9E9E9E;margin-right:4px}
-.fs{color:#26AA99;font-size:11.5px;display:flex;gap:5px;align-items:center}
+.fs{color:#26AA99;font-size:11px;display:flex;gap:4px;align-items:center}
 .plan{background:#FFF7F4;border:1px solid #FFD8CC}
 .pbar{height:5px;background:#EAECEF;border-radius:99px;overflow:hidden;width:100%}
 .pbar i{display:block;height:100%;background:#26AA99;border-radius:99px;transition:width .25s ease}
-.sug{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #EFEFEF;border-radius:6px;padding:8px 9px}
-.addb{border:1px solid #EE4D2D;background:#fff;color:#EE4D2D;font-size:11.5px;font-weight:600;border-radius:4px;padding:0 9px;min-height:28px;white-space:nowrap}
+.sug{display:flex;gap:7px;align-items:center;background:#fff;border:1px solid #EFEFEF;border-radius:6px;padding:7px 8px}
+.addb{border:1px solid #EE4D2D;background:#fff;color:#EE4D2D;font-size:11px;font-weight:600;border-radius:4px;padding:0 8px;min-height:26px;white-space:nowrap}
 .lnkrow{display:flex;justify-content:space-between;align-items:center;padding-top:3px;border-top:1px solid #F2F2F2}
-.lnk{border:0;background:none;color:#6B7280;font-size:11.5px;font-weight:500;padding:3px 2px;min-height:26px}
+.lnk{border:0;background:none;color:#6B7280;font-size:11px;font-weight:500;padding:2px;min-height:24px}
 .sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
-.sheet .in{background:#fff;width:100%;padding:12px;display:grid;gap:10px}
-.chip{border:1px solid #DDD;background:#F5F5F5;border-radius:2px;padding:5px 10px;font-size:12px}
+.sheet .in{background:#fff;width:100%;padding:11px;display:grid;gap:9px}
+.chip{border:1px solid #DDD;background:#F5F5F5;border-radius:2px;padding:4px 9px;font-size:11.5px}
 .chip.on{border-color:#EE4D2D;color:#EE4D2D;background:#fff}
-.toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;border-radius:6px;padding:14px 16px;text-align:center;font-size:12.5px;width:210px}
-.hl{outline:2.5px solid #EE4D2D!important;outline-offset:-2.5px;animation:pulse 1.6s ease-in-out infinite}
-.hlg{outline:2.5px solid #94A3B8!important;outline-offset:-2.5px;animation:pulse 1.6s ease-in-out infinite}
+.toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;border-radius:6px;padding:12px 14px;text-align:center;font-size:12px;width:200px}
+.hl{outline:2.5px solid #EE4D2D!important;outline-offset:-2.5px;animation:pulse 1.5s ease-in-out infinite}
+.hlg{outline:2.5px solid #94A3B8!important;outline-offset:-2.5px;animation:pulse 1.5s ease-in-out infinite}
 @keyframes pulse{50%{outline-color:transparent}}
-.addr{background:#fff;padding:10px 11px;display:flex;gap:8px}
+.addr{background:#fff;padding:8px 10px;display:flex;gap:7px}
 
-/* ===== SUPPORTING TABS (IMPACT & DATA / LOGIC & TELEMETRY) ===== */
-.sec-grid{display:grid;gap:16px}
+/* ===== CLEAR EDITORIAL SECTION DIVIDERS FOR BANDS 2 & 3 (SINGLE PAGE) ===== */
+.band-sec{padding:36px 18px 40px;scroll-margin-top:46px}
+.band-sec.white{background:#FFFFFF;border-bottom:1px solid #DCE3EC}
+.band-sec.tint{background:#F4F6F9;border-bottom:1px solid #DCE3EC}
+
+.sec-hdr{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.sec-hdr .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--or2);margin-bottom:4px}
+.sec-hdr .num{background:var(--navy);color:#fff;padding:2px 8px;border-radius:6px;font-size:11px;letter-spacing:.04em}
+.sec-hdr h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.015em}
+.sec-hdr p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.back-top{text-decoration:none;font-size:12px;font-weight:700;color:var(--navy);background:#F8FAFC;border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:all .15s}
+.back-top:hover{border-color:var(--or);color:var(--or2);background:var(--soft)}
+
+/* Supporting Cards & Tables */
+.sec-grid{display:grid;gap:18px}
 .kpi3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.kpi3{grid-template-columns:1fr}}
-.kpi-card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:14px;padding:18px}
+.kpi-card{background:#F8FAFC;border:1px solid var(--line);border-top:4px solid var(--or);border-radius:14px;padding:16px 18px}
 .kpi-card.n{border-top-color:var(--navy)}.kpi-card.g{border-top-color:var(--green)}
-.kpi-card small{font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
-.kpi-card b{display:block;font-size:30px;font-weight:800;color:var(--ink);margin:4px 0}
+.kpi-card small{font-size:11px;font-weight:800;text-transform:uppercase;color:var(--mute);letter-spacing:.05em}
+.kpi-card b{display:block;font-size:28px;font-weight:800;color:var(--ink);margin:4px 0}
 .kpi-card b.or{color:var(--or)}
-.kpi-card p{margin:0;font-size:13px;color:var(--body)}
+.kpi-card p{margin:0;font-size:13px;color:var(--body);line-height:1.45}
 
 .split2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
 @media(max-width:920px){.split2{grid-template-columns:1fr}}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.box h3{margin:0 0 12px;font-size:16px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.band-sec.white .box{background:#F8FAFC}
+.box h3{margin:0 0 12px;font-size:15.5px;font-weight:800;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
 .bars{display:grid;gap:9px}
-.bars div{display:grid;grid-template-columns:195px 1fr 50px;gap:10px;align-items:center;font-size:13.5px}
+.bars div{display:grid;grid-template-columns:195px 1fr 50px;gap:10px;align-items:center;font-size:13px}
 .bars i{display:block;height:16px;border-radius:6px;background:#CBD5E1}
 .bars .me i{background:var(--or)}.bars .me{font-weight:800;color:var(--or2)}
 .src{font-size:12px;color:var(--mute);margin:12px 0 0;line-height:1.45}
 
-.rule-list{margin:0;padding-left:18px;display:grid;gap:9px;font-size:13.5px;color:var(--body)}
+.rule-list{margin:0;padding-left:18px;display:grid;gap:9px;font-size:13px;color:var(--body);line-height:1.48}
 .rule-list li strong{color:var(--ink)}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}
 .tbl th{text-align:left;padding:8px 10px;background:var(--navy);color:#fff;font-weight:600}
 .tbl td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--body)}
 .tbl td:first-child{font-weight:600;color:var(--ink)}
-.ev-list{display:grid;gap:6px;max-height:460px;overflow:auto;font-size:12.5px}
+.ev-list{display:grid;gap:6px;max-height:420px;overflow:auto;font-size:12.5px}
 .ev-item{padding:8px 10px;border-radius:8px;background:var(--soft);border-left:3px solid var(--or);display:flex;justify-content:space-between;gap:10px}
 .ev-item code{font-weight:700;color:var(--or2);white-space:nowrap}
-.disc{font-size:11.5px;color:var(--mute);text-align:center;margin:14px auto 0;max-width:1180px}
+
+footer{background:#fff;padding:18px;text-align:center}
+.disc{font-size:11.5px;color:var(--mute);margin:0 auto;max-width:1180px}
 </style>
 </head>
 <body>
@@ -199,112 +276,162 @@ main{max-width:1380px;margin:0 auto;padding:10px 18px 18px}
    <strong>Free-ship Planner</strong>
    <span id="sub">Team WILDCARD · H4TF PMA 2026</span>
   </div>
-  <nav class="view-tabs" role="tablist" aria-label="Prototype sections">
-   <button id="vt-proto" role="tab" aria-selected="true"></button>
-   <button id="vt-impact" role="tab" aria-selected="false"></button>
-   <button id="vt-logic" role="tab" aria-selected="false"></button>
+  <nav class="nav-anchors" aria-label="Page sections">
+   <a id="nav-demo" href="#sec-demo" class="act"></a>
+   <a id="nav-impact" href="#sec-impact"></a>
+   <a id="nav-logic" href="#sec-logic"></a>
   </nav>
-  <div class="lang" role="group" aria-label="Language">
-   <button id="len" aria-pressed="true">EN</button>
-   <button id="lvi" aria-pressed="false">VI</button>
+  <div class="top-right">
+   <button class="help-btn" id="openGuide" aria-label="Demo quick guide"></button>
+   <div class="lang" role="group" aria-label="Language">
+    <button id="len" aria-pressed="true">EN</button>
+    <button id="lvi" aria-pressed="false">VI</button>
+   </div>
   </div>
  </div>
 </header>
 
+<!-- ========== FIRST-LOAD JUDGE QUICK-START MODAL (NON-BLOCKING, 1-CLICK AUTO-PLAY) ========== -->
+<div class="modal-bg" id="welcomeBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+ <div class="modal">
+  <button class="modal-close" id="mClose" aria-label="Close">×</button>
+  <div class="m-eye"><span class="dot"></span><span id="mEye"></span></div>
+  <h2 id="mTitle"></h2>
+  <p class="m-sub" id="mSub"></p>
+  <div class="m-grid" id="mGrid"></div>
+  <div class="m-how" id="mHow"></div>
+  <div class="m-acts">
+   <button class="m-btn-sec" id="mManual"></button>
+   <button class="m-btn-pri" id="mAuto"></button>
+  </div>
+ </div>
+</div>
+
 <main>
- <!-- ========== VIEW 1: LIVE PROTOTYPE (FITS 1 VIEWPORT, HORIZONTAL PERSONA PANELS) ========== -->
- <section id="view-proto" class="view">
-  <div class="subbar">
-   <div class="sc-tabs" id="tabs" aria-label="Scenarios"></div>
-   <div class="step-ctl" role="toolbar" aria-label="Walkthrough">
-    <button id="prev"></button>
-    <div class="step-dots" id="dots"></div>
-    <button id="next" class="pri"></button>
-    <button id="play"></button>
-    <button id="reset"></button>
-   </div>
-  </div>
-
-  <div class="step-banner">
-   <div class="left"><span class="k" id="kick"></span><h2 id="stitle"></h2></div>
-   <span class="hint" id="tap"></span>
-  </div>
-
-  <div class="stage">
-   <!-- Left Side Panel: Thảo's thoughts & live cart status for Phone A (Shopee Today) -->
-   <aside class="side-panel col-info-a">
-    <div class="pcard a">
-     <div class="who"><div class="avatar">T</div><div><b id="pA"></b><small id="pAsub"></small></div></div>
-     <p class="quote" id="thA"></p>
+ <!-- ========== BAND 01: FULL INTERACTIVE DEMO (FITS 100% INSIDE ONE SCREEN) ========== -->
+ <section id="sec-demo" class="band-demo">
+  <div class="wrap">
+   <div class="subbar">
+    <div class="sc-tabs" id="tabs" aria-label="Scenarios"></div>
+    <div class="step-ctl" role="toolbar" aria-label="Walkthrough">
+     <span class="ctl-lbl" id="ctlLbl"></span>
+     <button id="prev"></button>
+     <div class="step-dots" id="dots"></div>
+     <button id="next" class="pri"></button>
+     <button id="play" class="auto-btn"></button>
+     <button id="reset"></button>
     </div>
-    <div class="snap" id="snapA"></div>
-    <div class="outcome a" id="outA" hidden></div>
-   </aside>
-
-   <!-- Center-Left: Phone A (Shopee Today) -->
-   <div class="phone-wrap col-phone-a">
-    <span class="plab a" id="labA"></span>
-    <div class="phone a"><div class="app" id="scrA"></div></div>
    </div>
 
-   <!-- Center-Right: Phone B (With Free-ship Planner) -->
-   <div class="phone-wrap col-phone-b">
-    <span class="plab b" id="labB"></span>
-    <div class="phone b"><div class="app" id="scrB"></div></div>
+   <div class="step-banner">
+    <div class="left"><span class="k" id="kick"></span><h1 id="stitle"></h1></div>
+    <div class="judge-cue" id="judgeCue"></div>
    </div>
 
-   <!-- Right Side Panel: Thảo's thoughts & live cart status for Phone B (Free-ship Planner) -->
-   <aside class="side-panel col-info-b">
-    <div class="pcard b">
-     <div class="who"><div class="avatar">T</div><div><b id="pB"></b><small id="pBsub"></small></div></div>
-     <p class="quote" id="thB"></p>
+   <div class="stage">
+    <!-- Left Side Panel: Thảo on Shopee Today -->
+    <aside class="side-panel col-info-a">
+     <div class="pcard a">
+      <div class="who"><div class="avatar">T</div><div><b id="pA"></b><small id="pAsub"></small></div></div>
+      <p class="quote" id="thA"></p>
+     </div>
+     <div class="snap" id="snapA"></div>
+     <div class="outcome a" id="outA" hidden></div>
+    </aside>
+
+    <!-- Center-Left: Phone A (Shopee Today) -->
+    <div class="phone-wrap col-phone-a">
+     <span class="plab a" id="labA"></span>
+     <div class="phone a"><div class="app" id="scrA"></div></div>
     </div>
-    <div class="snap" id="snapB"></div>
-    <div class="outcome b" id="outB" hidden></div>
-   </aside>
+
+    <!-- Center-Right: Phone B (With Free-ship Planner) -->
+    <div class="phone-wrap col-phone-b">
+     <span class="plab b" id="labB"></span>
+     <div class="phone b"><div class="app" id="scrB"></div></div>
+    </div>
+
+    <!-- Right Side Panel: Purely Thảo's thoughts & Backend Cart State (Symmetrical with Left!) -->
+    <aside class="side-panel col-info-b">
+     <div class="pcard b">
+      <div class="who"><div class="avatar">T</div><div><b id="pB"></b><small id="pBsub"></small></div></div>
+      <p class="quote" id="thB"></p>
+     </div>
+     <div class="snap" id="snapB"></div>
+     <div class="outcome b" id="outB" hidden></div>
+    </aside>
+   </div>
+
+   <div class="scroll-cue">
+    <a href="#sec-impact" id="scrollCue"></a>
+   </div>
   </div>
  </section>
 
- <!-- ========== VIEW 2: IMPACT & DATA PROOF (DEDICATED JUDGE ASSESSMENT TAB) ========== -->
- <section id="view-impact" class="view" hidden>
-  <div class="sec-grid">
-   <div class="kpi3" id="nums"></div>
+ <!-- ========== BAND 02: IMPACT & DATA PROOF (CLEAR VISUAL DIVIDER BELOW DEMO) ========== -->
+ <section id="sec-impact" class="band-sec white">
+  <div class="wrap">
+   <div class="sec-hdr">
+    <div>
+     <div class="eyebrow"><span class="num">02</span><span id="eyeImpact"></span></div>
+     <h2 id="hImpact"></h2>
+     <p id="pImpact"></p>
+    </div>
+    <a href="#sec-demo" class="back-top" id="top1"></a>
+   </div>
+
+   <div class="sec-grid">
+    <div class="kpi3" id="nums"></div>
+    <div class="split2">
+     <div class="box">
+      <h3 id="whyH"></h3>
+      <div class="bars" id="bars"></div>
+      <p class="src" id="whyS"></p>
+     </div>
+     <div class="box">
+      <h3 id="assumpH"></h3>
+      <ul class="rule-list" id="assump"></ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ========== BAND 03: PRODUCT LOGIC, GUARDRAILS & LIVE TELEMETRY ========== -->
+ <section id="sec-logic" class="band-sec tint">
+  <div class="wrap">
+   <div class="sec-hdr">
+    <div>
+     <div class="eyebrow"><span class="num">03</span><span id="eyeLogic"></span></div>
+     <h2 id="hLogic"></h2>
+     <p id="pLogic"></p>
+    </div>
+    <a href="#sec-demo" class="back-top" id="top2"></a>
+   </div>
+
    <div class="split2">
     <div class="box">
-     <h3 id="whyH"></h3>
-     <div class="bars" id="bars"></div>
-     <p class="src" id="whyS"></p>
+     <h3 id="rulH"></h3>
+     <ul class="rule-list" id="rul"></ul>
+     <table class="tbl" id="blkTbl"></table>
     </div>
     <div class="box">
-     <h3 id="assumpH"></h3>
-     <ul class="rule-list" id="assump"></ul>
+     <h3><span id="evH"></span><span class="sbadge neu" id="evCnt"></span></h3>
+     <div class="ev-list" id="ev"></div>
     </div>
    </div>
   </div>
  </section>
-
- <!-- ========== VIEW 3: PRODUCT LOGIC & LIVE TELEMETRY (DEDICATED JUDGE TAB) ========== -->
- <section id="view-logic" class="view" hidden>
-  <div class="split2">
-   <div class="box">
-    <h3 id="rulH"></h3>
-    <ul class="rule-list" id="rul"></ul>
-    <table class="tbl" id="blkTbl"></table>
-   </div>
-   <div class="box">
-    <h3><span id="evH"></span><span class="sbadge neu" id="evCnt"></span></h3>
-    <div class="ev-list" id="ev"></div>
-   </div>
-  </div>
- </section>
-
- <p class="disc" id="disc"></p>
 </main>
+
+<footer>
+ <p class="disc" id="disc"></p>
+</footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-let L='en', view='proto';
+let L='en';
 const N=(en,vi)=>({en,vi});
 const t=o=>typeof o==='string'?o:(o[L]??o.en);
 const v=n=>'₫'+Math.round(n*1000).toLocaleString('en-US');
@@ -418,88 +545,106 @@ const A={
  leave(s){s.scr='leave'},lost(s){s.scr='lost'},home(s){s.scr='pdp'}
 };
 
-/* ---------- STREAMLINED 4–5 STEP SCENARIOS (NO FILLER CLICKS!) ---------- */
+/* ---------- STREAMLINED 4–5 STEP SCENARIOS + BUILT-IN ZERO-MANUAL ACTION CUES ---------- */
 const ST=[
- {id:'tier1',name:N('1. Tier 1: Same-Shop Freeship','1. Tầng 1: Freeship cùng Shop'),pool:'full',steps:[
+ {id:'tier1',name:N('1. Tier 1: Same-Shop','1. Tầng 1: Cùng Shop'),pool:'full',steps:[
   {k:N('Product Page','Trang sản phẩm'),h:N('Calm upfront cost clarity — zero clutter on PDP','Hiển thị tổng tiền gọn ngay trên PDP — không rối mắt'),
-   a:N('₫104k looks fair! I anchor on ₫104k without thinking about the delivery fee.','104k giá ổn! Mình chỉ để ý 104k, chưa nghĩ tới phí ship.'),
-   b:N('Shipping row calmly notes ₫24k shipping (Est. total ₫128k) & free shipping from ₫200k. Clean and transparent.','Dòng vận chuyển ghi gọn ship 24k (Tổng ~128k) & miễn ship từ 200k. Gọn mắt và minh bạch.'),hA:'addBtn',hB:'pdpTotal'},
+   a:N('₫104k looks fair! I anchor on ₫104k without thinking about delivery fees.','104k giá ổn! Mình chỉ để ý 104k, chưa nghĩ tới phí ship.'),
+   b:N('Shipping row calmly shows ₫24k shipping (Est. total ₫128k) & free shipping from ₫200k.','Dòng vận chuyển ghi gọn ship 24k (Tổng ~128k) & miễn ship từ 200k.'),
+   cue:N('Tap "Add to cart" on Phone B — or click Next › to compare Cart','Bấm "Thêm giỏ" trên Máy B — hoặc bấm Tiếp › để xem Giỏ hàng'),hA:'addBtn',hB:'pdpTotal'},
   {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Shopping Cart','Giỏ hàng'),h:N('Real-Need progress bar replaces filler anxiety','Thanh tiến độ nhu cầu thật thay cho áp lực mua thừa'),
-   a:N('₫104k item + ₫24k shipping = ₫128k?! Paying ₫24k just for delivery feels like a waste.','Món 104k mà ship 24k thành 128k?! Trả 24k tiền ship thấy phí quá.'),
-   b:N('One calm bar: "Free shipping with items you need — Add ₫96,000 from your rebuys, cart & wishlist." Let me check!','Một dòng gọn: "Miễn phí ship từ món bạn cần — Thêm 96k từ đồ mua lại, giỏ & wishlist." Mở xem thử!'),hA:'cartShip',hB:'planLine'},
+   a:N('₫104k item + ₫24k shipping = ₫128k?! Paying ₫24k just for delivery feels wasteful.','Món 104k mà ship 24k thành 128k?! Trả 24k tiền ship thấy phí quá.'),
+   b:N('"Free shipping with items you need — Add ₫96,000 from your rebuys, cart & wishlist." Let me see!','"Miễn phí ship từ món bạn cần — Thêm 96k từ đồ mua lại, giỏ & wishlist." Xem thử!'),
+   cue:N('Click the highlighted orange bar ("See 3 ›") inside Phone B','Bấm thanh màu cam ("Xem 3 ›") ngay trên Máy B'),hA:'cartShip',hB:'planLine'},
   {B:s=>A.open(s),k:N('2-Tier Drawer','Khay 2 Tầng'),h:N('Strict real-need order: 1. Repurchase → 2. In Cart → 3. Wishlist','Thứ tự nhu cầu thật: 1. Mua lại → 2. Trong giỏ → 3. Wishlist'),
    a:N('I don\'t want to scroll and add random filler items just to hit ₫200k…','Mình không muốn lướt mua đồ thừa chỉ để đủ 200k…'),
-   b:N('My ₫98k sunscreen I already bought 3x is #1! One tap unlocks Free Shipping (-₫24,000) with zero filler.','Kem chống nắng 98k mình mua 3 lần hiện ngay đầu! 1 chạm miễn ship (-24k), không mua thừa.'),hA:'cartShip',hB:'sug-kcn'},
+   b:N('My ₫98k sunscreen I bought 3x is #1! One tap unlocks Free Shipping (-₫24,000) with zero filler.','Kem chống nắng 98k mua 3 lần hiện ngay #1! 1 chạm miễn ship (-24k), không đồ thừa.'),
+   cue:N('Tap "+ Add" on Sunscreen #1 in Phone B to watch shipping drop to ₫0','Bấm "+ Thêm" ở Kem chống nắng #1 để thấy phí ship về ₫0'),hA:'cartShip',hB:'sug-kcn'},
   {B:s=>{A.sug(s,'kcn');A.co(s)},A:s=>A.leave(s),k:N('Checkout','Thanh toán'),h:N('Zero fee drift: ₫24,000 → ₫0 matches Cart 100%','Không lệch phí: ₫24.000 → ₫0 khớp Giỏ hàng 100%'),
    a:N('Let me open TikTok Shop and Lazada to compare final totals instead.','Thôi mở TikTok Shop với Lazada xem tổng tiền bên nào rẻ hơn.'),
-   b:N('Shipping crossed out ₫24,000 → ₫0, total ₫202,000 (Saved ₫24,000). Both items are real needs!','Phí ship gạch ngang 24k → 0đ, tổng 202k (tiết kiệm 24k). Cả hai đều là đồ mình thật sự cần!'),hA:'leave',hB:'coShip'},
+   b:N('Shipping crossed out ₫24,000 → ₫0, total ₫202,000 (Saved ₫24,000). Both are real needs!','Phí ship gạch ngang 24k → 0đ, tổng 202k (tiết kiệm 24k). Cả hai đều là đồ cần mua!'),
+   cue:N('Tap "Place Order" in Phone B — or tap ‹ Back to verify state preservation','Bấm "Đặt hàng" trên Máy B — hoặc ‹ Quay lại để test giữ trạng thái'),hA:'leave',hB:'coShip'},
   {B:s=>A.place(s),A:s=>A.lost(s),k:N('Result','Kết quả'),h:N('Tier 1 outcome: Saved ₫24k shipping without leaving Shopee','Kết quả Tầng 1: Tiết kiệm 24k ship mà không rời Shopee'),
    a:N('Shopee loses a real-need order to a competing app.','Shopee mất đơn hàng có nhu cầu thật sang app khác.'),
-   b:N('Order placed! Both cleanser & rebought sunscreen delivered free.','Đặt thành công! Sữa rửa mặt và kem chống nắng hay dùng đều được miễn ship.'),hA:'lost',hB:'done'}],
-  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('₫104k cart hit ≥20% shipping shock (26.2% historical checkout).','Giỏ 104k rơi vào vùng sốc ship ≥20% (26,2% checkout lịch sử).'),b:N('1 order · ₫202k · ₫0 Ship','1 đơn · 202k · Ship 0đ'),b3:N('Repurchase #1 unlocks 0% Freeship (61.9% historical checkout, +35.7 pp) with zero filler.','Ưu tiên Mua lại số 1 mở khóa Freeship 0% (61,9% checkout lịch sử, +35,7 pp), không mua thừa.')}},
+   b:N('Order placed! Both cleanser & rebought sunscreen delivered free.','Đặt thành công! Sữa rửa mặt và kem chống nắng hay dùng đều miễn ship.'),
+   cue:N('Switch scenarios above (2, 3, 4) or scroll down for Impact & Logic','Thử các kịch bản (2, 3, 4) ở trên hoặc cuộn xuống xem Dữ liệu & Luật'),hA:'lost',hB:'done'}],
+  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('₫104k cart hit ≥20% shipping shock (26.2% historical checkout).','Giỏ 104k rơi vào vùng sốc ship ≥20% (26,2% checkout lịch sử).'),b:N('1 order · ₫202k · ₫0 Ship','1 đơn · 202k · Ship 0đ'),b3:N('Repurchase #1 unlocks 0% Freeship (61.9% historical checkout, +35.7 pp).','Mua lại #1 mở khóa Freeship 0% (61,9% checkout lịch sử, +35,7 pp).')}},
 
- {id:'tier2',name:N('2. Tier 2: Cross-Shop Xtra','2. Tầng 2: Khác Shop Xtra'),pool:'tier2',steps:[
+ {id:'tier2',name:N('2. Tier 2: Xtra Fallback','2. Tầng 2: Khác Shop Xtra'),pool:'tier2',steps:[
   {k:N('Product Page','Trang sản phẩm'),h:N('No same-shop rebuy/wishlist item exists this time','Lần này không có món cùng shop trong lịch sử'),
    a:N('₫104k cleanser looks good.','Sữa rửa mặt 104k ổn áp.'),
-   b:N('Est. total ~₫128k alone. Let me add to cart and see if any saved item helps.','Tổng ~128k nếu mua lẻ. Thêm vào giỏ xem món đã lưu nào gom được không.'),hA:'addBtn',hB:'pdpTotal'},
+   b:N('Est. total ~₫128k alone. Let me add to cart and check my saved items.','Tổng ~128k nếu mua lẻ. Thêm vào giỏ xem món đã lưu nào gom được không.'),
+   cue:N('Click Next › or tap "Add to cart" inside Phone B','Bấm Tiếp › hoặc bấm "Thêm giỏ" trên Máy B'),hA:'addBtn',hB:'pdpTotal'},
   {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Shopping Cart','Giỏ hàng'),h:N('Backend blocks standard ₫48k 2-shop trap automatically','Backend tự chặn bẫy 2 shop thường (₫48k ship)'),
    a:N('₫24k shipping on ₫104k… not worth it.','24k ship cho món 104k… thấy không đáng.'),
-   b:N('Planner silently blocked a ₫98k tote (would add +₫24k = ₫48k ship!) and offers my Freeship Xtra item instead.','Planner tự chặn túi 98k ở shop thường (sẽ tốn 48k ship!) và chỉ gợi ý món Freeship Xtra.'),hA:'cartShip',hB:'planLine'},
+   b:N('Planner blocked a ₫98k tote (would add +₫24k = ₫48k ship!) and surfaces my Freeship Xtra item instead.','Planner tự chặn túi 98k shop thường (sẽ tốn 48k ship!) và chỉ hiện món Freeship Xtra.'),
+   cue:N('Click the orange "See 1 ›" bar inside Phone B to open Tier 2','Bấm thanh màu cam "Xem 1 ›" trên Máy B để mở Tầng 2'),hA:'cartShip',hB:'planLine'},
   {B:s=>A.open(s),k:N('Tier 2 Fallback','Khay Tầng 2'),h:N('Only surfaces Shop B Freeship Xtra (₫0 extra ship)','Chỉ hiện Shop B Freeship Xtra (₫0 ship thêm)'),
    a:N('Too expensive with shipping.','Tính cả ship đắt quá.'),
-   b:N('Body wash ₫120k was already in my cart — Freeship Xtra adds ₫0 extra shipping!','Sữa tắm 120k đã nằm sẵn trong giỏ — Freeship Xtra không tốn thêm đồng phí ship nào!'),hA:'cartShip',hB:'sug-st'},
+   b:N('Body wash ₫120k was already in my cart — Freeship Xtra adds ₫0 extra shipping!','Sữa tắm 120k đã nằm sẵn trong giỏ — Freeship Xtra không tốn thêm đồng ship nào!'),
+   cue:N('Tap "+ Add" on Body Wash to keep shipping flat at ₫24k for 2 items','Bấm "+ Thêm" Sữa tắm để giữ phí ship ₫24k cho cả 2 món'),hA:'cartShip',hB:'sug-st'},
   {B:s=>{A.sug(s,'st');A.co(s)},A:s=>A.leave(s),k:N('Checkout','Thanh toán'),h:N('Transparent per-shop shipping: Shop A ₫24k + Shop B ₫0','Minh bạch ship từng shop: Shop A ₫24k + Shop B ₫0'),
    a:N('Leaving Shopee to check TikTok Shop.','Thoát Shopee sang xem TikTok Shop.'),
-   b:N('Shop A ₫24k + Shop B ₫0 (Xtra) across ₫224k of needed items — feels fair and transparent!','Shop A 24k + Shop B 0đ (Xtra) cho 224k đồ cần mua — hoàn toàn hợp lý!'),hA:'leave',hB:'coShip'},
+   b:N('Shop A ₫24k + Shop B ₫0 (Xtra) across ₫224k of needed items — feels totally fair!','Shop A 24k + Shop B 0đ (Xtra) cho 224k đồ cần mua — hoàn toàn hợp lý!'),
+   cue:N('Tap "Place Order" or click Next › to see Tier 2 outcome','Bấm "Đặt hàng" hoặc bấm Tiếp › để xem kết quả Tầng 2'),hA:'leave',hB:'coShip'},
   {B:s=>A.place(s),A:s=>A.lost(s),k:N('Result','Kết quả'),h:N('Tier 2 outcome: Backend Ship% cut 23.1% → 10.7%','Kết quả Tầng 2: Tỷ trọng ship backend giảm 23,1% → 10,7%'),
    a:N('Shopee loses the order.','Shopee mất đơn.'),
-   b:N('Both needed items ordered smoothly with ₫0 extra delivery cost.','Đặt đủ 2 món cần mà không tốn thêm phí vận chuyển.'),hA:'lost',hB:'done'}],
-  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('High shipping ratio triggers cart abandonment.','Tỷ trọng ship cao khiến khách bỏ giỏ.'),b:N('1 order · ₫224k · ₫0 Extra Ship','1 đơn · 224k · ₫0 Ship thêm'),b3:N('Blocks ₫48k 2-shop trap (23.8%) and lifts cart to 1–20% Comfort Zone (46.8% historical checkout).','Chặn bẫy 2 shop 48k (23,8%), đưa giỏ lên vùng thoải mái 1–20% (46,8% checkout lịch sử).')}},
+   b:N('Both needed items ordered smoothly with ₫0 extra delivery cost.','Đặt đủ 2 món cần mà không tốn thêm phí vận chuyển.'),
+   cue:N('Try Scenario 3 (1-Item Buyer) or 4 (Cold Start) above!','Thử Kịch bản 3 (Chỉ mua 1 món) hoặc 4 (Khách mới) ở trên!'),hA:'lost',hB:'done'}],
+  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('High shipping ratio triggers cart abandonment.','Tỷ trọng ship cao khiến khách bỏ giỏ.'),b:N('1 order · ₫224k · ₫0 Extra','1 đơn · 224k · ₫0 Ship thêm'),b3:N('Blocks ₫48k 2-shop trap (23.8%) & lifts cart to 1–20% Comfort Zone (46.8% CO).','Chặn bẫy 2 shop 48k (23,8%), đưa giỏ lên vùng thoải mái 1–20% (46,8% CO).')}},
 
  {id:'pay',name:N('3. Pure 1-Item Buyer','3. Chỉ cần 1 món'),pool:'full',steps:[
   {k:N('Product Page','Trang sản phẩm'),h:N('Upfront ₫128k expectation prevents late Cart shock','Biết trước tổng ₫128k giúp không bị sốc ở Giỏ'),
    a:N('₫104k, nice.','104k, ổn đó.'),
-   b:N('~₫128k est. total. I only need this cleanser today — totally fine.','Tổng ~128k. Hôm nay mình chỉ cần đúng tuýp này — hoàn toàn ổn.'),hA:'addBtn',hB:'pdpTotal'},
+   b:N('~₫128k est. total. I only need this cleanser today — totally fine.','Tổng ~128k. Hôm nay mình chỉ cần đúng tuýp này — hoàn toàn ổn.'),
+   cue:N('Click Next › to see zero-pressure 1-item Cart experience','Bấm Tiếp › để xem Giỏ hàng 1 món không ép mua thêm'),hA:'addBtn',hB:'pdpTotal'},
   {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Shopping Cart','Giỏ hàng'),h:N('Zero pop-ups: direct Check out (1) stays 1 tap away','Không pop-up: nút Mua hàng (1) luôn sẵn sàng 1 chạm'),
    a:N('Wait, +₫24k shipping?!','Ủa, thêm 24k ship?!'),
-   b:N('The bar stays quietly collapsed. I can tap Check out (1), Save for later, or dismiss 2x to mute 7 days.','Thanh gợi ý thu gọn gọn gàng. Mình có thể bấm Mua hàng (1) ngay hoặc ẩn 7 ngày sau 2 lần đóng.'),hA:'cartShip',hB:'buyBtn'},
+   b:N('Bar stays quietly collapsed. I can tap Check out (1), Save for later, or dismiss 2x to mute 7 days.','Thanh gợi ý thu gọn gọn gàng. Có thể bấm Mua hàng (1) ngay hoặc đóng 2 lần để ẩn 7 ngày.'),
+   cue:N('Tap "Check out (1)" directly — or open bar & tap "Not needed" 2x','Bấm "Mua hàng (1)" ngay — hoặc mở thanh & bấm "Không cần nữa" 2 lần'),hA:'cartShip',hB:'buyBtn'},
   {B:s=>A.co(s),A:s=>A.leave(s),k:N('Checkout','Thanh toán'),h:N('Calm 1-item checkout with zero dark patterns','Thanh toán 1 món mượt mà, không ép mua thêm'),
    a:N('Surprise shipping — checking other apps.','Bất ngờ phí ship — sang xem app khác.'),
-   b:N('₫128,000 matches what I saw on PDP. Fast and respectful.','₫128.000 khớp đúng con số ở PDP. Nhanh gọn, tôn trọng người mua.'),hA:'leave',hB:'coShip'},
+   b:N('₫128,000 matches what I saw on PDP. Fast and respectful.','₫128.000 khớp đúng con số ở PDP. Nhanh gọn, tôn trọng người mua.'),
+   cue:N('Tap "Place Order" or click Next › to finish','Bấm "Đặt hàng" hoặc bấm Tiếp › để hoàn tất'),hA:'leave',hB:'coShip'},
   {B:s=>A.place(s),A:s=>A.lost(s),k:N('Result','Kết quả'),h:N('Respecting autonomy protects trust & ATC ≥8.80%','Tôn trọng quyền chọn giúp giữ niềm tin & ATC ≥8,80%'),
    a:N('Shopee loses the order.','Shopee mất đơn.'),
-   b:N('Done! Zero pressure, zero pop-ups.','Xong! Không áp lực, không pop-up.'),hA:'lost',hB:'done'}],
-  res:{a:N('0 orders · Sticker shock','0 đơn · Sốc ship muộn'),a3:N('Late fee reveal triggers comparison shopping.','Phí ship hiện muộn khiến khách bỏ giỏ đi so sánh.'),b:N('1 order · ₫128k (1 item)','1 đơn · 128k (1 món)'),b3:N('Proves zero forced bundling — direct checkout & 7-day mute keep trust high.','Chứng minh không ép gom đơn — thanh toán 1 chạm & tắt 7 ngày giữ niềm tin.')}},
+   b:N('Done! Zero pressure, zero pop-ups.','Xong! Không áp lực, không pop-up.'),
+   cue:N('Now test Scenario 4 (Cold Start / Silent Guardrail) above','Thử tiếp Kịch bản 4 (Khách mới / Im lặng) ở trên'),hA:'lost',hB:'done'}],
+  res:{a:N('0 orders · Sticker shock','0 đơn · Sốc ship muộn'),a3:N('Late fee reveal triggers comparison shopping.','Phí ship hiện muộn khiến khách bỏ giỏ đi so sánh.'),b:N('1 order · ₫128k (1 item)','1 đơn · 128k (1 món)'),b3:N('Proves zero forced bundling — direct checkout & 7-day mute protect trust.','Không ép gom đơn — thanh toán 1 chạm & tắt 7 ngày giữ niềm tin.')}},
 
  {id:'empty',name:N('4. Cold Start / Silent','4. Khách mới / Im lặng'),pool:'empty',steps:[
   {k:N('Product Page','Trang sản phẩm'),h:N('New shopper with no eligible rebuy, cart, or wishlist items','Khách mới chưa có lịch sử mua lại, giỏ hoặc wishlist phù hợp'),
    a:N('₫104k cleanser.','Sữa rửa mặt 104k.'),
-   b:N('Est. total ~₫128k.','Tổng dự kiến ~128k.'),hA:'addBtn',hB:'pdpTotal'},
+   b:N('Est. total ~₫128k.','Tổng dự kiến ~128k.'),
+   cue:N('Click Next › to verify 100% Silent Cart behavior','Bấm Tiếp › để kiểm chứng Giỏ hàng im lặng 100%'),hA:'addBtn',hB:'pdpTotal'},
   {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Shopping Cart','Giỏ hàng'),h:N('100% Silent Cart: zero ads, zero cold catalog filler','Giỏ hàng im lặng 100%: cấm quảng cáo, cấm đẩy đồ thừa'),
    a:N('₫24k shipping again…','Lại 24k ship…'),
-   b:N('No item passed the real-need & shipping guardrails, so the Planner hides completely — clean cart!','Không có món nào đạt bộ lọc nhu cầu thật & phí ship nên Planner ẩn hoàn toàn — giỏ sạch sẽ!'),hA:'cartShip',hB:'cartFoot'},
+   b:N('No item passed real-need & shipping rules, so the Planner hides completely — clean cart!','Không có món nào đạt bộ lọc nên Planner ẩn hoàn toàn — giỏ sạch sẽ!'),
+   cue:N('Notice Phone B has ZERO filler banner — tap Check out (1) or Next ›','Quan sát Máy B KHÔNG có banner rác — bấm Mua hàng (1) hoặc Tiếp ›'),hA:'cartShip',hB:'cartFoot'},
   {B:s=>A.co(s),A:s=>A.leave(s),k:N('Checkout','Thanh toán'),h:N('Hard Anti-FOMO Boundary enforced in code','Khóa cứng ranh giới Anti-FOMO trong logic'),
    a:N('Checking other apps.','Sang xem app khác.'),
-   b:N('No spammy recommendations. Clean checkout at ₫128,000.','Không spam gợi ý. Thanh toán gọn ₫128.000.'),hA:'leave',hB:'coShip'},
+   b:N('No spammy recommendations. Clean checkout at ₫128,000.','Không spam gợi ý. Thanh toán gọn ₫128.000.'),
+   cue:N('Tap "Place Order" or click Next › to finish','Bấm "Đặt hàng" hoặc bấm Tiếp › để hoàn tất'),hA:'leave',hB:'coShip'},
   {B:s=>A.place(s),A:s=>A.lost(s),k:N('Result','Kết quả'),h:N('Zero filler pushed — 100% genuine intent order','Không đẩy đồ thừa — 100% đơn từ nhu cầu thật'),
    a:N('Shopee loses the order.','Shopee mất đơn.'),
-   b:N('Smooth checkout with zero distraction.','Thanh toán mượt mà, không bị làm phiền.'),hA:'lost',hB:'done'}],
-  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('Unprepared for late ₫24k shipping.','Bất ngờ trước 24k phí ship ở giỏ.'),b:N('1 order · ₫128k · 100% Silent','1 đơn · 128k · Ẩn hoàn toàn'),b3:N('Never backfills empty history with ads or trending items (Case Boundary #2).','Tuyệt đối không chèn quảng cáo hay hàng hot trend khi thiếu lịch sử (Ranh giới #2).')}}
+   b:N('Smooth checkout with zero distraction.','Thanh toán mượt mà, không bị làm phiền.'),
+   cue:N('Scroll down to Band 02 & 03 for Impact Proof & Blocked Test Cases','Cuộn xuống Phần 02 & 03 để xem Chứng minh Tác động & Luật chặn'),hA:'lost',hB:'done'}],
+  res:{a:N('0 orders · Abandoned','0 đơn · Bỏ giỏ'),a3:N('Unprepared for late ₫24k shipping.','Bất ngờ trước 24k phí ship ở giỏ.'),b:N('1 order · ₫128k · Silent','1 đơn · 128k · Im lặng'),b3:N('Never backfills empty history with ads or trending items (Case Boundary #2).','Tuyệt đối không chèn quảng cáo hay hàng hot trend khi thiếu lịch sử.')}}
 ];
 
 /* ---------- icons ---------- */
 const I={
- back:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
- backW:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
- cartW:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
- cartT:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M13 9.5v4M11 11.5h4"/></svg>',
- chat:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
- truck:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
- shop:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/></svg>',
- tick:'<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
- pin:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
- tkt:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 011-1h16a1 1 0 011 1v3a3 3 0 000 6v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a3 3 0 000-6z"/></svg>',
- cash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+ back:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ backW:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+ cartW:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>',
+ cartT:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M13 9.5v4M11 11.5h4"/></svg>',
+ chat:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ truck:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#26AA99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
+ shop:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6"/></svg>',
+ tick:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+ tkt:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V6a1 1 0 011-1h16a1 1 0 011 1v3a3 3 0 000 6v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a3 3 0 000-6z"/></svg>',
+ cash:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EE4D2D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
  star:'<svg width="11" height="11" viewBox="0 0 24 24" fill="#FFCE3D"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>'
 };
 const chev='<span class="chev">›</span>';
@@ -510,23 +655,23 @@ const H=(s,x)=>{if(mode!=='guide')return'';const d=st.steps[step];return s.plann
 
 function pdp(s){
  const cnt=s.items.reduce((a,x)=>a+x.q,0);
- let h=`<div class="body" style="gap:7px"><div style="position:relative"><div style="height:220px;background:#FFE3D9;display:grid;place-items:center">${art('srm',170).replace('class="th"','class="th" style="background:transparent"')}</div>
- <div style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between"><button class="ib" style="width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center" aria-label="Back">${I.backW}</button><button data-a="cart" style="width:32px;height:32px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;position:relative" aria-label="Cart">${I.cartW}${cnt?`<span class="badge">${cnt}</span>`:''}</button></div>
- <span style="position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;border-radius:99px;padding:2px 7px">1/5</span></div>
- <div class="card" style="display:grid;gap:4px"><div class="or" style="font-size:20px;font-weight:600">${v(104)}</div><div style="font-size:14px;font-weight:500">${t(P.srm.n)}</div><div class="sm mut" style="display:flex;gap:5px;align-items:center">${I.star} 4.9 <span style="color:#DDD">|</span> ${t(N('2.1k sold','Đã bán 2,1k'))}</div></div>`;
+ let h=`<div class="body" style="gap:6px"><div style="position:relative"><div style="height:185px;background:#FFE3D9;display:grid;place-items:center">${art('srm',148).replace('class="th"','class="th" style="background:transparent"')}</div>
+ <div style="position:absolute;top:7px;left:7px;right:7px;display:flex;justify-content:space-between"><button class="ib" style="width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center" aria-label="Back">${I.backW}</button><button data-a="cart" style="width:30px;height:30px;border:0;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;position:relative" aria-label="Cart">${I.cartW}${cnt?`<span class="badge">${cnt}</span>`:''}</button></div>
+ <span style="position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.4);color:#fff;font-size:10px;border-radius:99px;padding:1px 6px">1/5</span></div>
+ <div class="card" style="display:grid;gap:3px"><div class="or" style="font-size:19px;font-weight:600">${v(104)}</div><div style="font-size:13.5px;font-weight:500">${t(P.srm.n)}</div><div class="sm mut" style="display:flex;gap:5px;align-items:center">${I.star} 4.9 <span style="color:#DDD">|</span> ${t(N('2.1k sold','Đã bán 2,1k'))}</div></div>`;
  if(s.planner){
-  h+=`<div class="line${H(s,'pdpTotal')}" style="align-items:flex-start;padding:10px 11px;background:#fff">${I.truck}<div class="grow" style="display:grid;gap:2px"><div class="row"><span style="font-weight:500">${t(N('Est. shipping ₫24,000','Phí ship ~₫24.000'))}</span><span class="sm" style="color:#0D2146;font-weight:600">${t(N('Est. total ','Tổng ~'))}${v(128)}</span></div><div class="sm" style="color:#26AA99">${t(N('Free shipping from ₫200,000','Miễn phí ship từ ₫200.000'))}</div></div>${chev}</div>`;
+  h+=`<div class="line${H(s,'pdpTotal')}" style="align-items:flex-start;padding:8px 10px;background:#fff">${I.truck}<div class="grow" style="display:grid;gap:2px"><div class="row"><span style="font-weight:500">${t(N('Est. shipping ₫24,000','Phí ship ~₫24.000'))}</span><span class="sm" style="color:#0D2146;font-weight:600">${t(N('Est. total ','Tổng ~'))}${v(128)}</span></div><div class="sm" style="color:#26AA99">${t(N('Free shipping from ₫200,000','Miễn phí ship từ ₫200.000'))}</div></div>${chev}</div>`;
  }else{
   h+=`<div class="line" style="align-items:flex-start">${I.truck}<div class="grow"><div>${t(N('Est. delivery Dec 15 - 17','Nhận hàng dự kiến 15–17 Th12'))}</div><div class="sm mut">${t(N('Est. shipping ₫24,000 · Free from ₫200,000','Phí ship ~₫24.000 · Miễn phí từ ₫200.000'))}</div></div>${chev}</div>`;
  }
  h+=`<div class="line"><span class="grow">${t(N('Variant','Phân loại'))}: <span class="mut">100ml, 50ml</span></span>${chev}</div>
- <div class="card" style="display:flex;gap:9px;align-items:center"><div style="width:38px;height:38px;border-radius:50%;background:#FFE3D9;display:grid;place-items:center;font-weight:700;color:#C2410C;font-size:12px">GL</div><div style="flex:1"><div style="font-weight:500">${SHOPS.A.name}</div><div class="sm mut">${t(N('Active 5 min ago · HCMC','Online 5 phút trước · TP.HCM'))}</div></div><span style="border:1px solid #EE4D2D;color:#EE4D2D;font-size:11px;padding:3px 8px;border-radius:2px">${t(N('View Shop','Xem Shop'))}</span></div></div>
+ <div class="card" style="display:flex;gap:8px;align-items:center"><div style="width:34px;height:34px;border-radius:50%;background:#FFE3D9;display:grid;place-items:center;font-weight:700;color:#C2410C;font-size:11.5px">GL</div><div style="flex:1"><div style="font-weight:500">${SHOPS.A.name}</div><div class="sm mut">${t(N('Active 5 min ago · HCMC','Online 5 phút trước · TP.HCM'))}</div></div><span style="border:1px solid #EE4D2D;color:#EE4D2D;font-size:10.5px;padding:2px 7px;border-radius:2px">${t(N('View Shop','Xem Shop'))}</span></div></div>
  <div class="btm"><button class="gbtn" aria-label="Chat">${I.chat}<span>Chat</span></button><button class="gbtn${H(s,'addBtn')}" data-a="sheet" aria-label="Add to cart">${I.cartT}<span>${t(N('Add to cart','Thêm giỏ'))}</span></button><button class="obtn" style="flex:1" data-a="sheet">${t(N('Buy now','Mua ngay'))}</button></div>`;
- if(s.sheet)h+=`<div class="sheet"><div class="in"><div style="display:flex;gap:10px">${art('srm',76)}<div style="flex:1;align-self:end"><div class="or" style="font-size:17px;font-weight:600">${v(104)}</div><div class="sm mut">${t(N('Stock','Kho'))}: 128</div></div><button data-a="close" style="border:0;background:none;font-size:20px;color:#999;align-self:start;width:34px;height:34px" aria-label="Close">×</button></div>
-  <div><div style="margin-bottom:5px">${t(N('Variant','Phân loại'))}</div><div style="display:flex;gap:6px">${['100ml','50ml'].map(x=>`<button class="chip${s.vr===x?' on':''}" data-a="vr" data-id="${x}">${x}</button>`).join('')}</div></div>
+ if(s.sheet)h+=`<div class="sheet"><div class="in"><div style="display:flex;gap:9px">${art('srm',68)}<div style="flex:1;align-self:end"><div class="or" style="font-size:16px;font-weight:600">${v(104)}</div><div class="sm mut">${t(N('Stock','Kho'))}: 128</div></div><button data-a="close" style="border:0;background:none;font-size:19px;color:#999;align-self:start;width:30px;height:30px" aria-label="Close">×</button></div>
+  <div><div style="margin-bottom:4px">${t(N('Variant','Phân loại'))}</div><div style="display:flex;gap:6px">${['100ml','50ml'].map(x=>`<button class="chip${s.vr===x?' on':''}" data-a="vr" data-id="${x}">${x}</button>`).join('')}</div></div>
   <div class="row"><span>${t(N('Quantity','Số lượng'))}</span><span class="qty"><button data-a="sq" data-d="-1">−</button><span>${s.qty}</span><button data-a="sq" data-d="1">+</button></span></div>
   <button class="obtn" data-a="add" style="border-radius:2px">${t(N('Add to Cart','Thêm vào Giỏ hàng'))}</button></div></div>`;
- if(s.toast)h+=`<div class="toast"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><div>${t(s.toast)}</div></div>`;
+ if(s.toast)h+=`<div class="toast"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><div>${t(s.toast)}</div></div>`;
  return h;
 }
 
@@ -542,16 +687,16 @@ function cart(s){
    : shInfo.free
     ? (shInfo.xtra ? t(N('Freeship Xtra applied · ₫0 ship','Áp dụng Freeship Xtra · ₫0 ship')) : t(N('Reached ₫200k · Free shipping (₫0)','Đủ ₫200k · Miễn phí ship (₫0)')))
     : t(N(`Shipping ${v(shInfo.netFee)} · Free from ₫200k`,`Phí ship ${v(shInfo.netFee)} · Miễn phí từ ₫200k`));
-  h+=`<div class="card" style="padding:0"><div style="display:flex;align-items:center;padding:3px 10px 3px 0;border-bottom:1px solid #F2F2F2">${cbox(on,'tog',items[0].id,SHOPS[sk].name)}${I.shop}<span style="margin-left:5px;flex:1;font-weight:500">${SHOPS[sk].name} ${chev}</span></div>`+
-  items.map(x=>{const p=P[x.id];return `<div style="display:flex;gap:6px;padding:8px 10px 8px 0;align-items:center">${cbox(x.sel,'tog',x.id,'Select')}${art(x.id,58)}<div style="flex:1;display:grid;gap:3px"><div style="line-height:1.25;font-weight:500">${t(p.n)}</div><span class="var" style="justify-self:start">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))} ▾</span><div class="row"><span class="or" style="font-weight:600">${v(p.p)}</span><span class="qty"><button data-a="q" data-id="${x.id}" data-d="-1">−</button><span>${x.q}</span><button data-a="q" data-id="${x.id}" data-d="1">+</button></span></div>${x.sg?`<button style="border:0;background:none;color:#64748B;font-size:11px;justify-self:start;padding:0" data-a="rm" data-id="${x.id}">↺ ${t(N('Undo / remove','Hoàn tác / bỏ'))}</button>`:''}</div></div>`}).join('')+
-  `<div class="fs" style="padding:7px 10px;border-top:1px solid #F2F2F2">${I.truck}<span>${shipTxt}</span></div></div>`;
+  h+=`<div class="card" style="padding:0"><div style="display:flex;align-items:center;padding:2px 9px 2px 0;border-bottom:1px solid #F2F2F2">${cbox(on,'tog',items[0].id,SHOPS[sk].name)}${I.shop}<span style="margin-left:5px;flex:1;font-weight:500">${SHOPS[sk].name} ${chev}</span></div>`+
+  items.map(x=>{const p=P[x.id];return `<div style="display:flex;gap:6px;padding:6px 9px 6px 0;align-items:center">${cbox(x.sel,'tog',x.id,'Select')}${art(x.id,50)}<div style="flex:1;display:grid;gap:2px"><div style="line-height:1.2;font-weight:500">${t(p.n)}</div><span class="var" style="justify-self:start">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))} ▾</span><div class="row"><span class="or" style="font-weight:600">${v(p.p)}</span><span class="qty"><button data-a="q" data-id="${x.id}" data-d="-1">−</button><span>${x.q}</span><button data-a="q" data-id="${x.id}" data-d="1">+</button></span></div>${x.sg?`<button style="border:0;background:none;color:#64748B;font-size:10.5px;justify-self:start;padding:0" data-a="rm" data-id="${x.id}">↺ ${t(N('Undo / remove','Hoàn tác / bỏ'))}</button>`:''}</div></div>`}).join('')+
+  `<div class="fs" style="padding:6px 9px;border-top:1px solid #F2F2F2">${I.truck}<span>${shipTxt}</span></div></div>`;
  });
 
  if(s.planner&&c.sub){
   const prog=Math.min(100,Math.round((c.sub/TH)*100));
   const hasT1=show.some(x=>x.tier===1);
   if(c.free){
-   h+=`<div class="card" style="display:grid;gap:5px"><span class="fs" style="font-weight:600">${I.truck} ${t(N(`Free shipping unlocked · Saved ${v(c.saved)}`,`Đã miễn phí ship · Tiết kiệm ${v(c.saved)}`))}</span><div class="pbar"><i style="width:100%"></i></div></div>`;
+   h+=`<div class="card" style="display:grid;gap:4px"><span class="fs" style="font-weight:600">${I.truck} ${t(N(`Free shipping unlocked · Saved ${v(c.saved)}`,`Đã miễn phí ship · Tiết kiệm ${v(c.saved)}`))}</span><div class="pbar"><i style="width:100%"></i></div></div>`;
   }else if(c.ratio<SHOCK && c.sel.length>1){
    h+=`<div class="card" style="background:#F4F8FF;border:1px solid #D6E4FF;display:grid;gap:3px"><div class="row"><span style="font-weight:600;color:#1D4ED8">${t(N('₫0 extra shipping added','Không tốn thêm phí ship'))}</span><span class="ratio-pill ok">${t(N('Shared delivery','Gom vận chuyển'))}</span></div><div class="sm mut">${t(N(`2 items · Total shipping stays ${v(c.ship)}`,`2 món · Tổng phí ship giữ nguyên ${v(c.ship)}`))}</div></div>`;
   }else if(show.length&&s.dismiss<2){
@@ -562,19 +707,19 @@ function cart(s){
     ? t(N(`Add ${v(c.gap)} from your rebuys, cart & wishlist`,`Thêm ${v(c.gap)} từ đồ mua lại, giỏ & wishlist`))
     : t(N('From your rebuys, cart & wishlist · ₫0 extra ship','Từ đồ mua lại, giỏ & wishlist · ₫0 ship thêm'));
    if(!s.open){
-    h+=`<button class="card plan${H(s,'planLine')}" data-a="open" style="text-align:left;display:grid;gap:5px;width:100%"><div class="row" style="width:100%"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><span class="sm or" style="font-weight:700;white-space:nowrap">${t(N(`See ${show.length}`,`Xem ${show.length}`))} ›</span></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</button>`;
+    h+=`<button class="card plan${H(s,'planLine')}" data-a="open" style="text-align:left;display:grid;gap:4px;width:100%"><div class="row" style="width:100%"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><span class="sm or" style="font-weight:700;white-space:nowrap">${t(N(`See ${show.length}`,`Xem ${show.length}`))} ›</span></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</button>`;
    }else{
-    h+=`<div class="card" style="display:grid;gap:7px;border:1px solid #FFD8CC"><div style="display:grid;gap:4px"><div class="row"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><button class="lnk" data-a="fold" style="color:#EE4D2D;font-weight:600">${t(N('Hide','Ẩn'))}</button></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</div>`+
-     show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,'sug-'+x.id)}">${art(x.id,44)}<div style="flex:1;display:grid;gap:2px"><div style="font-weight:600;line-height:1.2;color:#111827">${t(p.n)}</div><div style="display:flex;align-items:center;gap:5px"><span style="font-weight:700;color:#EE4D2D">${v(p.p)}</span><span class="var" style="background:#F1F5F9;color:#334155;font-weight:600">${t(SRC[p.src])}</span></div><div><span class="tier ${x.tier===1?'t1':'t2'}">${t(x.badge)}</span></div></div><button class="addb" data-a="sug" data-id="${x.id}">+ ${t(N('Add','Thêm'))}</button></div>`}).join('')+
+    h+=`<div class="card" style="display:grid;gap:6px;border:1px solid #FFD8CC"><div style="display:grid;gap:3px"><div class="row"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><button class="lnk" data-a="fold" style="color:#EE4D2D;font-weight:600">${t(N('Hide','Ẩn'))}</button></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</div>`+
+     show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,'sug-'+x.id)}">${art(x.id,40)}<div style="flex:1;display:grid;gap:2px"><div style="font-weight:600;line-height:1.18;color:#111827">${t(p.n)}</div><div style="display:flex;align-items:center;gap:4px"><span style="font-weight:700;color:#EE4D2D">${v(p.p)}</span><span class="var" style="background:#F1F5F9;color:#334155;font-weight:600">${t(SRC[p.src])}</span></div><div><span class="tier ${x.tier===1?'t1':'t2'}">${t(x.badge)}</span></div></div><button class="addb" data-a="sug" data-id="${x.id}">+ ${t(N('Add','Thêm'))}</button></div>`}).join('')+
      `<div class="lnkrow"><button class="lnk" data-a="save">${t(N('Save for later','Lưu mua sau'))}</button><button class="lnk" data-a="dis">${t(N('Not needed','Không cần nữa'))}</button></div></div>`;
    }
   }
  }
 
  h+=`</div><div style="flex:none;background:#fff;border-top:1px solid #EEE">
-  <div class="line" style="border-top:0;padding:8px 10px">${I.tkt}<span class="grow">Shopee Voucher</span><span class="sm mut">${t(N('Select code','Chọn mã'))}</span>${chev}</div>
-  <div class="${H(s,'cartShip')}${H(s,'cartFoot')}" style="display:flex;align-items:center;border-top:1px solid #F2F2F2;min-height:54px">${cbox(allOn,'all',null,'All')}<span style="font-size:11.5px">${t(N('All','Tất cả'))}</span><div style="flex:1;text-align:right;padding-right:8px"><div style="font-size:12.5px">${t(N('Total','Tổng'))} <span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div><div class="sm" style="${c.free?'color:#147A4B;font-weight:600':'color:#757575'}">${c.sub?(c.free?t(N(`Free shipping · Saved ${v(c.saved)}`,`Miễn ship · Tiết kiệm ${v(c.saved)}`)):t(N(`Incl. ${v(c.ship)} shipping`,`Gồm ${v(c.ship)} phí ship`))):''}</div></div>
-  <button class="obtn${H(s,'buyBtn')}" style="min-height:54px;padding:0 12px;${c.sub?'':'opacity:.5'}" data-a="co">${t(N('Check out','Mua hàng'))} (${c.n})</button></div></div>`;
+  <div class="line" style="border-top:0;padding:6px 10px">${I.tkt}<span class="grow">Shopee Voucher</span><span class="sm mut">${t(N('Select code','Chọn mã'))}</span>${chev}</div>
+  <div class="${H(s,'cartShip')}${H(s,'cartFoot')}" style="display:flex;align-items:center;border-top:1px solid #F2F2F2;min-height:48px">${cbox(allOn,'all',null,'All')}<span style="font-size:11px">${t(N('All','Tất cả'))}</span><div style="flex:1;text-align:right;padding-right:7px"><div style="font-size:12px">${t(N('Total','Tổng'))} <span class="or" style="font-size:14.5px;font-weight:700">${v(c.total)}</span></div><div class="sm" style="${c.free?'color:#147A4B;font-weight:600':'color:#757575'}">${c.sub?(c.free?t(N(`Free shipping · Saved ${v(c.saved)}`,`Miễn ship · Tiết kiệm ${v(c.saved)}`)):t(N(`Incl. ${v(c.ship)} shipping`,`Gồm ${v(c.ship)} phí ship`))):''}</div></div>
+  <button class="obtn${H(s,'buyBtn')}" style="min-height:48px;padding:0 11px;${c.sub?'':'opacity:.5'}" data-a="co">${t(N('Check out','Mua hàng'))} (${c.n})</button></div></div>`;
  if(s.toast)h+=`<div class="toast"><div>${t(s.toast)}</div></div>`;
  return h;
 }
@@ -585,29 +730,29 @@ function co(s){
  <div class="addr">${I.pin}<div style="flex:1"><div><b style="font-weight:500">Thảo</b> <span class="mut">| (+84) 90x xxx xxx</span></div><div class="sm mut">${t(N('District 10, HCMC (Student Dorm)','Quận 10, TP.HCM (Ký túc xá)'))}</div></div>${chev}</div>`;
  c.shops.forEach(sk=>{
   const its=c.sel.filter(x=>P[x.id].s===sk),shInfo=c.shopShip[sk];
-  h+=`<div class="card" style="padding:0"><div style="display:flex;gap:5px;align-items:center;padding:8px 10px;font-weight:500">${I.shop}${SHOPS[sk].name}</div>`+
-  its.map(x=>`<div style="display:flex;gap:8px;padding:7px 10px;background:#FAFAFA">${art(x.id,46)}<div style="flex:1"><div style="font-weight:500">${t(P[x.id].n)}</div><div class="sm mut">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))}</div><div class="row"><span>${v(P[x.id].p)}</span><span class="mut">x${x.q}</span></div></div></div>`).join('')+
+  h+=`<div class="card" style="padding:0"><div style="display:flex;gap:5px;align-items:center;padding:7px 10px;font-weight:500">${I.shop}${SHOPS[sk].name}</div>`+
+  its.map(x=>`<div style="display:flex;gap:7px;padding:6px 10px;background:#FAFAFA">${art(x.id,42)}<div style="flex:1"><div style="font-weight:500">${t(P[x.id].n)}</div><div class="sm mut">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))}</div><div class="row"><span>${v(P[x.id].p)}</span><span class="mut">x${x.q}</span></div></div></div>`).join('')+
   `<div class="line${H(s,'coShip')}" style="background:#F4FBFA;align-items:flex-start;flex-direction:column;gap:2px"><div class="row" style="width:100%"><span style="color:#26AA99">${t(N('Shipping option','Vận chuyển'))}</span><span class="sm" style="color:#26AA99">${t(N('Standard','Nhanh'))}</span></div><div class="row" style="width:100%"><span class="sm mut">${t(N('Dec 15 - 17','15 - 17 Th12'))}</span><span>${shInfo.free?`<span class="strike">${v(shInfo.rawFee)}</span><span class="or">₫0</span>`:v(shInfo.netFee)}</span></div>${shInfo.free?`<div class="fs">${I.truck}${shInfo.xtra?t(N('Freeship Xtra applied (₫0)','Áp dụng Freeship Xtra (₫0)')):t(N('Free shipping: reached ₫200,000','Miễn phí ship: đủ ₫200.000'))}</div>`:''}</div>
-  <div class="line" style="justify-content:flex-end;padding:7px 10px">${t(N(`Subtotal (${its.reduce((a,x)=>a+x.q,0)} items):`,`Tổng shop (${its.reduce((a,x)=>a+x.q,0)} món):`))} <span class="or" style="font-weight:600">${v(shInfo.sub+shInfo.netFee)}</span></div></div>`;
+  <div class="line" style="justify-content:flex-end;padding:6px 10px">${t(N(`Subtotal (${its.reduce((a,x)=>a+x.q,0)} items):`,`Tổng shop (${its.reduce((a,x)=>a+x.q,0)} món):`))} <span class="or" style="font-weight:600">${v(shInfo.sub+shInfo.netFee)}</span></div></div>`;
  });
- h+=`<div class="line" style="padding:8px 10px">${I.cash}<span class="grow">${t(N('Payment','Thanh toán'))}</span><span class="sm">${t(N('Cash on delivery','COD'))}</span>${chev}</div>
- <div class="card" style="display:grid;gap:5px"><div class="row"><b style="font-weight:600">${t(N('Payment details','Chi tiết thanh toán'))}</b>${c.free?`<span class="ratio-pill free">${t(N('Saved '+v(c.saved),'Tiết kiệm '+v(c.saved)))}</span>`:(c.saved?`<span class="ratio-pill ok">${t(N('₫0 extra ship','₫0 ship thêm'))}</span>`:'')}</div>
+ h+=`<div class="line" style="padding:7px 10px">${I.cash}<span class="grow">${t(N('Payment','Thanh toán'))}</span><span class="sm">${t(N('Cash on delivery','COD'))}</span>${chev}</div>
+ <div class="card" style="display:grid;gap:4px"><div class="row"><b style="font-weight:600">${t(N('Payment details','Chi tiết thanh toán'))}</b>${c.free?`<span class="ratio-pill free">${t(N('Saved '+v(c.saved),'Tiết kiệm '+v(c.saved)))}</span>`:(c.saved?`<span class="ratio-pill ok">${t(N('₫0 extra ship','₫0 ship thêm'))}</span>`:'')}</div>
  <div class="row sm"><span class="mut">${t(N('Merchandise','Tiền hàng'))}</span><span>${v(c.sub)}</span></div>
  <div class="row sm"><span class="mut">${t(N('Shipping','Phí ship'))}</span><span>${v(c.base)}</span></div>
  ${c.saved?`<div class="row sm"><span class="mut">${t(N('Shipping discount','Giảm phí ship'))}</span><span class="or">-${v(c.saved)}</span></div>`:''}
- <div class="row"><span>${t(N('Total payment','Tổng thanh toán'))}</span><span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div></div></div>
- <div class="btm" style="justify-content:flex-end;align-items:center;gap:10px;padding-left:10px"><div style="text-align:right"><div>${t(N('Total','Tổng'))} <span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div>${c.saved?`<div class="sm or">${t(N('Saved','Tiết kiệm'))} ${v(c.saved)}</div>`:''}</div><button class="obtn" style="min-height:50px;padding:0 18px" data-a="place">${t(N('Place Order','Đặt hàng'))}</button></div>`;
+ <div class="row"><span>${t(N('Total payment','Tổng thanh toán'))}</span><span class="or" style="font-size:14.5px;font-weight:700">${v(c.total)}</span></div></div></div>
+ <div class="btm" style="justify-content:flex-end;align-items:center;gap:10px;padding-left:10px"><div style="text-align:right"><div>${t(N('Total','Tổng'))} <span class="or" style="font-size:14.5px;font-weight:700">${v(c.total)}</span></div>${c.saved?`<div class="sm or">${t(N('Saved','Tiết kiệm'))} ${v(c.saved)}</div>`:''}</div><button class="obtn" style="min-height:46px;padding:0 16px" data-a="place">${t(N('Place Order','Đặt hàng'))}</button></div>`;
  return h;
 }
 
 function done(s){
  const p=s.placed;
- return `<div class="${H(s,'done')}" style="flex:1;display:flex;flex-direction:column"><div style="background:#EE4D2D;color:#fff;padding:30px 16px 22px;text-align:center;display:grid;gap:7px;justify-items:center"><div style="width:54px;height:54px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div style="font-size:17px;font-weight:600">${t(N('Order placed','Đặt hàng thành công'))}</div><div class="sm" style="opacity:.92">${t(N('Estimated delivery in 2–3 days','Giao dự kiến trong 2–3 ngày'))}</div><div style="display:flex;gap:8px;margin-top:4px"><button style="border:1px solid #fff;background:none;color:#fff;padding:6px 14px;border-radius:2px" data-a="restart">${t(N('Restart','Xem lại'))}</button><button style="border:1px solid #fff;background:none;color:#fff;padding:6px 14px;border-radius:2px">${t(N('My orders','Đơn mua'))}</button></div></div>
- <div class="card" style="margin-top:8px;display:grid;gap:7px"><div class="row"><span class="mut">${p.n} ${t(N('item'+(p.n>1?'s':''),'sản phẩm'))}</span><span class="or" style="font-size:15px;font-weight:700">${v(p.total)}</span></div><div class="row sm"><span class="mut">${t(N('Delivery fee','Phí vận chuyển'))}</span><span style="font-weight:600;color:${p.ship===0?'#147A4B':'#0D2146'}">${p.ship===0?t(N('₫0 · Free shipping','₫0 · Miễn phí ship')):v(p.ship)}</span></div>${p.saved?`<div style="background:#E8F7EF;color:#147A4B;border-radius:4px;padding:8px;text-align:center;font-weight:600">${t(N(`You saved ${v(p.saved)} on shipping`,`Bạn tiết kiệm ${v(p.saved)} tiền ship`))}</div>`:''}</div></div>`;
+ return `<div class="${H(s,'done')}" style="flex:1;display:flex;flex-direction:column"><div style="background:#EE4D2D;color:#fff;padding:26px 14px 20px;text-align:center;display:grid;gap:6px;justify-items:center"><div style="width:48px;height:48px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><div style="font-size:16px;font-weight:600">${t(N('Order placed','Đặt hàng thành công'))}</div><div class="sm" style="opacity:.92">${t(N('Estimated delivery in 2–3 days','Giao dự kiến trong 2–3 ngày'))}</div><div style="display:flex;gap:8px;margin-top:4px"><button style="border:1px solid #fff;background:none;color:#fff;padding:5px 12px;border-radius:2px" data-a="restart">${t(N('Restart','Xem lại'))}</button><button style="border:1px solid #fff;background:none;color:#fff;padding:5px 12px;border-radius:2px">${t(N('My orders','Đơn mua'))}</button></div></div>
+ <div class="card" style="margin-top:7px;display:grid;gap:6px"><div class="row"><span class="mut">${p.n} ${t(N('item'+(p.n>1?'s':''),'sản phẩm'))}</span><span class="or" style="font-size:14.5px;font-weight:700">${v(p.total)}</span></div><div class="row sm"><span class="mut">${t(N('Delivery fee','Phí vận chuyển'))}</span><span style="font-weight:600;color:${p.ship===0?'#147A4B':'#0D2146'}">${p.ship===0?t(N('₫0 · Free shipping','₫0 · Miễn phí ship')):v(p.ship)}</span></div>${p.saved?`<div style="background:#E8F7EF;color:#147A4B;border-radius:4px;padding:7px;text-align:center;font-weight:600">${t(N(`You saved ${v(p.saved)} on shipping`,`Bạn tiết kiệm ${v(p.saved)} tiền ship`))}</div>`:''}</div></div>`;
 }
 
-function leave(){return `<div class="${H(SA,'leave')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#ECEDF1;padding:20px"><div style="display:grid;gap:10px;justify-items:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><div style="font-size:16px;font-weight:700">${t(N('Thảo leaves the cart','Thảo thoát khỏi giỏ hàng'))}</div><div class="mut">${t(N('Opening TikTok Shop / Lazada to compare totals…','Đang mở TikTok Shop / Lazada so tổng tiền…'))}</div></div></div>`}
-function lost(){return `<div class="${H(SA,'lost')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#fff;padding:20px"><div style="display:grid;gap:10px;justify-items:center"><div style="width:62px;height:62px;border-radius:50%;background:#ECEDF1;display:grid;place-items:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="font-size:17px;font-weight:700">${t(N('Shopee loses the order','Shopee mất đơn'))}</div><div class="mut">${t(N('A ₫104,000 real-need cart left behind','Giỏ ₫104.000 có nhu cầu thật bị bỏ lại'))}</div></div></div>`}
+function leave(){return `<div class="${H(SA,'leave')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#ECEDF1;padding:18px"><div style="display:grid;gap:9px;justify-items:center"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><div style="font-size:15px;font-weight:700">${t(N('Thảo leaves the cart','Thảo thoát khỏi giỏ hàng'))}</div><div class="mut">${t(N('Opening TikTok Shop / Lazada to compare totals…','Đang mở TikTok Shop / Lazada so tổng tiền…'))}</div></div></div>`}
+function lost(){return `<div class="${H(SA,'lost')}" style="flex:1;display:grid;place-items:center;text-align:center;background:#fff;padding:18px"><div style="display:grid;gap:9px;justify-items:center"><div style="width:56px;height:56px;border-radius:50%;background:#ECEDF1;display:grid;place-items:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div style="font-size:16px;font-weight:700">${t(N('Shopee loses the order','Shopee mất đơn'))}</div><div class="mut">${t(N('A ₫104,000 real-need cart left behind','Giỏ ₫104.000 có nhu cầu thật bị bỏ lại'))}</div></div></div>`}
 const screen=s=>s.scr==='pdp'?pdp(s):s.scr==='cart'?cart(s):s.scr==='co'?co(s):s.scr==='done'?done(s):s.scr==='leave'?leave(s):lost(s);
 
 function renderSnap(el,s){
@@ -623,14 +768,14 @@ function renderSnap(el,s){
    ? `<span class="sbadge free">${t(N('0% Freeship','0% Miễn ship'))}</span>`
    : (ratio<20 && sub>0)
     ? `<span class="sbadge ok">${pc(ratio)}% · ${t(N('Comfort','Thoải mái'))}</span>`
-    : `<span class="sbadge warn">${pc(ratio)}% · ${t(N('Shock ≥20%','Sốc ≥20%'))}</span>`;
- el.innerHTML=`<div class="sh"><span>${t(N('Backend Cart State','Trạng thái Giỏ (Backend)'))}</span>${badge}</div>
+    : `<span class="sbadge warn">${pc(ratio)}% · ${t(N('Shock','Sốc'))}</span>`;
+ el.innerHTML=`<div class="sh"><span>${t(N('Backend State','Trạng thái'))}</span>${badge}</div>
   <div class="srow"><span>${t(N('Merchandise','Tiền hàng'))}</span><strong>${isLost?'—':v(sub)}</strong></div>
   <div class="srow"><span>${t(N('Net Shipping','Phí ship ròng'))}</span><strong>${isLost?'—':(ship===0?'₫0':v(ship))}</strong></div>
   <div class="stotal"><span>${t(N('All-in Total','Tổng thanh toán'))}</span><span class="or">${isLost?t(N('Lost','Mất đơn')):v(tot)}</span></div>`;
 }
 
-/* ---------- SUPPORTING VIEWS (TAB 2 & TAB 3) ---------- */
+/* ---------- SUPPORTING BANDS 02 & 03 (ALWAYS VISIBLE ON SAME PAGE BELOW DIVIDERS) ---------- */
 const BK=[
  [N('0% · Freeship Zone','0% · Vùng Freeship'),61.9,0,0],
  [N('10–15% · Comfort Zone','10–15% · Thoải mái'),49.4,.001,.15],
@@ -640,6 +785,16 @@ const BK=[
  [N('>50% · Severe Shock','>50% · Sốc nặng'),14.4,.50,99]
 ];
 function renderSupporting(){
+ $('eyeImpact').textContent=t(N('EVIDENCE & IMPACT SIZING','BẰNG CHỨNG & QUY MÔ TÁC ĐỘNG'));
+ $('hImpact').textContent=t(N('Impact & Data Proof','Chứng minh Tác động & Dữ liệu'));
+ $('pImpact').textContent=t(N('Live-linked to Phone B above — orange bar shifts automatically as you add or remove items in the demo.','Kết nối trực tiếp với Máy B ở trên — thanh màu cam tự dịch chuyển khi bạn thêm/bỏ món trong demo.'));
+ $('top1').textContent=t(N('↑ Back to Live Demo','↑ Về Demo Trực tiếp'));
+
+ $('eyeLogic').textContent=t(N('PRODUCT RULES, GUARDRAILS & TELEMETRY','LUẬT SẢN PHẨM, RÀO CHẮN & TELEMETRY'));
+ $('hLogic').textContent=t(N('Product Logic, Blocked Cases & Live Event Log','Luật Xếp hạng 2 Tầng, Các ca bị chặn & Nhật ký Sự kiện'));
+ $('pLogic').textContent=t(N('Inspect how the backend prevents 2-shop shipping traps, enforces real-need priority, and logs every interaction.','Kiểm chứng cách backend chặn bẫy ship 2 shop, ưu tiên nhu cầu thật và ghi nhận mọi tương tác.'));
+ $('top2').textContent=t(N('↑ Back to Live Demo','↑ Về Demo Trực tiếp'));
+
  $('nums').innerHTML=[
   [N('PRIMARY METRIC','CHỈ SỐ CHÍNH'),N('40.2% → 43.6%','40,2% → 43,6%'),N('18–24 Cart → Checkout (+3.4 pp Base Case; range 42.2%–45.2%)','Cart → Checkout nhóm 18–24 (+3,4 pp Base Case; dải 42,2%–45,2%)'),'n'],
   [N('NORTH STAR PRIZE','MỤC TIÊU NORTH STAR'),N('+7,552 / mo','+7.552 / tháng'),N('Net Completed Orders (+8.4%, ~91k/yr after 5.9% 24h cancel) at ₫0 subsidy','Đơn hoàn tất ròng (+8,4%, ~91k/năm sau trừ 5,9% hủy 24h) với ₫0 trợ giá'),''],
@@ -649,7 +804,7 @@ function renderSupporting(){
  $('whyH').textContent=t(N('Sheet 2 Proof: Checkout Rate by Shipping % of Basket (n = 836)','Chứng minh Sheet 2: Tỷ lệ Checkout theo Tỷ trọng phí ship (n = 836)'));
  const c=calc(SB),r=SB.scr==='pdp'?24/104:(SB.scr==='done'?SB.placed.ratio:(c.sub?c.ratio:0));
  $('bars').innerHTML=BK.map(b=>{const me=b[2]===0?r===0:r>b[2]&&r<=b[3];return `<div class="${me?'me':''}"><span>${t(b[0])}</span><i style="width:${b[1]/65*100}%"></i><span>${pc(b[1])}%</span></div>`}).join('');
- $('whyS').textContent=t(N(`Orange bar tracks Thảo's live cart on Tab 1 (${pc(r*100)}% backend shipping ratio). Logistic regression: OR = 0.749 per +10pp Ship% (p < 0.0001). Source: Case dataset (simulated), Sheet 2, Sep–Nov 2026.`,`Thanh màu cam bám theo giỏ trực tiếp của Thảo ở Tab 1 (${pc(r*100)}% tỷ trọng ship backend). Hồi quy logistic: OR = 0,749 mỗi +10pp (p < 0,0001). Nguồn: Case dataset (simulated), Sheet 2.`));
+ $('whyS').textContent=t(N(`Orange bar tracks Thảo's live cart in Section 01 (${pc(r*100)}% backend shipping ratio). Logistic regression: OR = 0.749 per +10pp Ship% (p < 0.0001). Source: Case dataset (simulated), Sheet 2, Sep–Nov 2026.`,`Thanh màu cam bám theo giỏ trực tiếp của Thảo ở Phần 01 (${pc(r*100)}% tỷ trọng ship backend). Hồi quy logistic: OR = 0,749 mỗi +10pp (p < 0,0001). Nguồn: Case dataset (simulated), Sheet 2.`));
 
  $('assumpH').textContent=t(N('Data vs. Assumptions & Causal Haircut','Tách bạch Dữ liệu vs. Giả định & Hệ số chiết khấu'));
  $('assump').innerHTML=[
@@ -682,54 +837,101 @@ function renderSupporting(){
 /* ---------- runtime ---------- */
 function build(){SA=init(false,st.pool);SB=init(true,st.pool);for(let i=0;i<=step;i++){const d=st.steps[i];d.A&&d.A(SA);d.B&&d.B(SB)}}
 function go(id,s){if(id)st=ST.find(x=>x.id===id);step=s;mode='guide';build();render()}
-function setView(vname){
- view=vname;
- ['proto','impact','logic'].forEach(k=>{
-  $('view-'+k).hidden=(k!==vname);
-  $('vt-'+k).setAttribute('aria-selected',k===vname);
- });
+
+const SC_DESC={
+ tier1:N('Repurchase #1 unlocks ₫0 Free Shipping with zero filler.','Món mua lại #1 mở khóa Freeship ₫0, không mua thừa.'),
+ tier2:N('Blocks ₫48k 2-shop trap; pairs with Freeship Xtra item.','Chặn bẫy 2 shop ₫48k; chỉ gợi ý món Freeship Xtra.'),
+ pay:N('Zero pop-ups — direct 1-tap checkout & 7-day mute option.','Không pop-up — thanh toán 1 chạm & tắt 7 ngày.'),
+ empty:N('100% silent cart when no saved item matches guardrails.','Giỏ hàng im lặng 100% khi không có món phù hợp.')
+};
+function renderModal(){
+ $('openGuide').textContent=t(N('? Quick Guide','? Hướng dẫn'));
+ $('mEye').textContent=t(N('TEAM WILDCARD · H4TF PMA 2026 · LIVE JUDGE DEMO','TEAM WILDCARD · H4TF PMA 2026 · DEMO CHO BGK'));
+ $('mTitle').textContent=t(N('Free-ship Planner — Interactive Prototype','Free-ship Planner — Nguyên mẫu Tương tác'));
+ $('mSub').textContent=t(N('Compare Shopee Today (left) vs Free-ship Planner (right) on Gen Z carts under ₫200k. Pick any scenario below or launch Auto-Play:','So sánh Shopee hiện tại (trái) và Free-ship Planner (phải) trên giỏ Gen Z dưới ₫200k. Chọn kịch bản bên dưới hoặc bấm Tự chạy:'));
+ $('mGrid').innerHTML=ST.map(x=>`<button class="m-sc" data-msc="${x.id}"><b>${t(x.name)}</b><span>${t(SC_DESC[x.id])}</span></button>`).join('');
+ $('mHow').innerHTML=t(N('<span>💡 <b>Controls:</b> Use <b>‹ Prev / Next › / ▶ Auto Play / Reset</b> in the top bar, or click directly inside either phone at any time to test fees, progress bar &amp; live telemetry.</span>','<span>💡 <b>Điều khiển:</b> Dùng <b>‹ Trước / Tiếp › / ▶ Tự chạy / Làm lại</b> trên thanh điều khiển, hoặc bấm trực tiếp vào điện thoại bất cứ lúc nào.</span>'));
+ $('mManual').textContent=t(N('Explore Step-by-Step','Tự khám phá từng bước'));
+ $('mAuto').textContent=t(N('▶ Start Auto-Play Demo','▶ Bắt đầu Tự chạy Demo'));
 }
+
 function render(){
  document.documentElement.lang=L;$('lvi').setAttribute('aria-pressed',L==='vi');$('len').setAttribute('aria-pressed',L==='en');
  $('sub').textContent='Team WILDCARD · H4TF PMA 2026';
- $('vt-proto').innerHTML=t(N('1. Live Prototype','1. Demo Trực tiếp'));
- $('vt-impact').innerHTML=t(N('2. Impact & Data Proof','2. Tác động & Dữ liệu'));
- $('vt-logic').innerHTML=`${t(N('3. Logic & Telemetry','3. Luật & Telemetry'))} <span class="pill-cnt">${SB.ev.length}</span>`;
+ $('nav-demo').innerHTML=t(N('01 · Live Demo','01 · Demo Trực tiếp'));
+ $('nav-impact').innerHTML=t(N('02 · Impact & Data','02 · Tác động & Dữ liệu'));
+ $('nav-logic').innerHTML=`${t(N('03 · Logic & Telemetry','03 · Luật & Telemetry'))} <span class="pill-cnt">${SB.ev.length}</span>`;
+ renderModal();
 
- $('tabs').innerHTML=ST.map(x=>`<button data-st="${x.id}" aria-pressed="${x===st}">${t(x.name)}</button>`).join('');
+ $('tabs').innerHTML=`<span class="sc-lbl">${t(N('Scenarios:','Kịch bản:'))}</span>`+ST.map(x=>`<button data-st="${x.id}" aria-pressed="${x===st}">${t(x.name)}</button>`).join('');
+ $('ctlLbl').textContent=t(N('Demo:','Chạy:'));
  $('dots').innerHTML=st.steps.map((_,i)=>`<button data-step="${i}" class="${mode==='guide'&&i===step?'cur':(i<step?'done':'')}">${i+1}</button>`).join('');
 
  const d=st.steps[step];
+ const last=mode==='guide'&&step===st.steps.length-1;
  $('kick').textContent=mode==='free'?t(N('Free Play','Tự thao tác')):`${t(N('Step','Bước'))} ${step+1}/${st.steps.length} · ${t(d.k)}`;
- $('stitle').textContent=mode==='free'?t(N('Tap either phone freely — fees, progress bar & telemetry update live','Bấm thử cả hai máy — phí ship, thanh tiến độ & sự kiện tự cập nhật')):t(d.h);
- $('tap').textContent=t(N('Tip: Click directly inside either phone to test live interactions','Mẹo: Bấm trực tiếp trên điện thoại để test tương tác thật'));
+ $('stitle').textContent=mode==='free'?t(N('Interactive Mode — tap either phone freely','Chế độ tự thao tác — bấm thử cả hai máy')):t(d.h);
+
+ /* Dedicated Judge Action Cue inside top Step Banner (strictly separated from Thảo's thought column!) */
+ const jc=$('judgeCue');
+ if(mode==='free'){
+  jc.className='judge-cue free-state';
+  jc.innerHTML=`<span class="jc-tag">⚡ ${t(N('Free Play','Tự thao tác'))}</span><span>${t(N('Totals & Sheet 2 chart update live as you tap','Tổng tiền & biểu đồ Sheet 2 tự cập nhật'))}</span><button id="resumeBtn">${t(N('↺ Resume Guided','↺ Về Hướng dẫn'))}</button>`;
+  $('resumeBtn').onclick=()=>{stop();go(null,step)};
+ }else if(last){
+  jc.className='judge-cue done-state';
+  jc.innerHTML=`<span class="jc-tag">${t(N('Explore Next','Khám phá tiếp'))}</span><span>${t(d.cue)}</span>`;
+ }else{
+  jc.className='judge-cue';
+  jc.innerHTML=`<span class="jc-tag">👆 ${t(N('Try It','Thử ngay'))}</span><span>${t(d.cue)}</span>`;
+ }
 
  $('labA').textContent=t(N('Shopee Today','Shopee hôm nay'));
- $('labB').textContent=t(N('With Free-ship Planner','Có Free-ship Planner'));
+ $('labB').innerHTML=`<span class="live-dot"></span>${t(N('With Free-ship Planner','Có Free-ship Planner'))}`;
  $('pA').textContent='Thảo (20)';$('pAsub').textContent=t(N('Student · HCMC · Today','Sinh viên · TP.HCM · Hôm nay'));
  $('pB').textContent='Thảo (20)';$('pBsub').textContent=t(N('Student · HCMC · Planner','Sinh viên · TP.HCM · Planner'));
- $('thA').textContent=mode==='free'?t(N('Interactive Free Play mode active — tap items, quantities, or Checkout.','Đang ở chế độ tự thao tác — thử bấm thêm/bỏ món hoặc thanh toán.')):t(d.a);
- $('thB').textContent=mode==='free'?t(N('Interactive Free Play mode active — tap progress bar, + Add, Undo, or Not needed.','Đang ở chế độ tự thao tác — thử mở khay, bấm + Thêm, Hoàn tác hoặc Không cần.')):t(d.b);
+ $('thA').textContent=mode==='free'?t(N('Free Play active — toggle items, quantities, or Checkout inside Phone A.','Đang tự thao tác — thử chọn/bỏ món, tăng số lượng hoặc thanh toán trên Máy A.')):t(d.a);
+ $('thB').textContent=mode==='free'?t(N('Free Play active — tap progress bar, + Add, ↺ Undo, Save for later, or Not needed.','Đang tự thao tác — thử mở khay, + Thêm, ↺ Hoàn tác, Lưu mua sau hoặc Không cần.')):t(d.b);
 
  $('scrA').innerHTML=screen(SA);$('scrB').innerHTML=screen(SB);
  renderSnap($('snapA'),SA);renderSnap($('snapB'),SB);
 
- const last=mode==='guide'&&step===st.steps.length-1;
  $('outA').hidden=!last;$('outB').hidden=!last;
  if(last){
   $('outA').innerHTML=`<small>${t(N('Outcome · Today','Kết quả · Hôm nay'))}</small><div class="big">${t(st.res.a)}</div><p>${t(st.res.a3)}</p>`;
   $('outB').innerHTML=`<small>${t(N('Outcome · Free-ship Planner','Kết quả · Free-ship Planner'))}</small><div class="big">${t(st.res.b)}</div><p>${t(st.res.b3)}</p>`;
  }
 
+ $('scrollCue').textContent=t(N('↓ Scroll down for 02 · Impact & Data Proof  &  03 · Product Logic & Live Telemetry','↓ Cuộn xuống xem 02 · Chứng minh Tác động & Dữ liệu  &  03 · Luật & Telemetry'));
  $('prev').textContent=t(N('‹ Prev','‹ Trước'));$('next').textContent=t(N('Next ›','Tiếp ›'));
- $('play').textContent=timer?t(N('❚❚ Pause','❚❚ Dừng')):t(N('▶ Auto','▶ Tự chạy'));
+ $('play').textContent=timer?t(N('❚❚ Pause','❚❚ Dừng')):t(N('▶ Auto Play','▶ Tự chạy'));
+ $('play').classList.toggle('playing',!!timer);
  $('reset').textContent=t(N('Reset','Làm lại'));
  $('prev').disabled=mode==='guide'&&step===0;$('next').disabled=mode==='guide'&&step===st.steps.length-1&&!timer;
  $('disc').textContent=t(N('Student graduation project by Team WILDCARD for H4TF PMA 2026; not affiliated with Shopee. Baselines from Case dataset (simulated); impact targets pending 4-week A/B test.','Dự án tốt nghiệp của Team WILDCARD cho H4TF PMA 2026; không phải ứng dụng Shopee thật. Dữ liệu nền từ Case dataset (simulated); mục tiêu tác động sẽ được kiểm chứng bằng A/B test 4 tuần.'));
 
  renderSupporting();
- document.querySelectorAll('.app .hl,.app .hlg').forEach(el=>{const bd=el.closest('.body');if(bd){if(el.classList.contains('sug'))bd.scrollTop=bd.scrollHeight;else{const r=el.getBoundingClientRect(),q=bd.getBoundingClientRect();if(r.bottom>q.bottom||r.top<q.top)bd.scrollTop+=r.top-q.top-45}}});
+ document.querySelectorAll('.app .hl,.app .hlg').forEach(el=>{const bd=el.closest('.body');if(bd){if(el.classList.contains('sug'))bd.scrollTop=bd.scrollHeight;else{const r=el.getBoundingClientRect(),q=bd.getBoundingClientRect();if(r.bottom>q.bottom||r.top<q.top)bd.scrollTop+=r.top-q.top-40}}});
 }
+
+/* Highlight active section anchor in sticky topbar while scrolling */
+const secMap={'sec-demo':'nav-demo','sec-impact':'nav-impact','sec-logic':'nav-logic'};
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+   if(en.isIntersecting){
+    Object.values(secMap).forEach(id=>$(id).classList.remove('act'));
+    $(secMap[en.target.id]).classList.add('act');
+   }
+  });
+ },{rootMargin:'-25% 0px -55% 0px'});
+ Object.keys(secMap).forEach(id=>io.observe($(id)));
+}
+
+function closeModal(){$('welcomeBg').hidden=true}
+function openModal(){stop();render();$('welcomeBg').hidden=false}
+function startAuto(){closeModal();if(mode==='free'||step===st.steps.length-1)go(null,0);stop();timer=setInterval(adv,3200);render()}
+
 function stop(){clearInterval(timer);timer=null}
 function adv(){if(mode==='free'||step>=st.steps.length-1){stop();render();return}step++;build();render();if(step===st.steps.length-1){stop();render()}}
 function onTap(S){return e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
@@ -737,21 +939,30 @@ function onTap(S){return e=>{const b=e.target.closest('[data-a]');if(!b)return;c
  if(mode==='guide'){mode='free';stop()}
  if(a==='q')A.q(S,id,+b.dataset.d);else if(a==='sq')A.sq(S,+b.dataset.d);else if(id)A[a](S,id);else A[a](S);
  if(a==='add'||a==='save')setTimeout(()=>{S.toast=null;render()},1500);
- render()}}
+ render();
+ if(a==='open'){const bd=(S.planner?$('scrB'):$('scrA')).querySelector('.body');if(bd)bd.scrollTop=bd.scrollHeight;}
+}}
 
 $('scrA').addEventListener('click',e=>onTap(SA)(e));
 $('scrB').addEventListener('click',e=>onTap(SB)(e));
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stop();go(b.dataset.st,0)}});
 $('dots').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){stop();go(null,+b.dataset.step)}});
-$('vt-proto').onclick=()=>setView('proto');
-$('vt-impact').onclick=()=>setView('impact');
-$('vt-logic').onclick=()=>setView('logic');
+$('mGrid').addEventListener('click',e=>{const b=e.target.closest('[data-msc]');if(b){closeModal();stop();go(b.dataset.msc,0)}});
+$('mClose').onclick=closeModal;
+$('mManual').onclick=closeModal;
+$('mAuto').onclick=startAuto;
+$('openGuide').onclick=openModal;
+$('welcomeBg').addEventListener('click',e=>{if(e.target===$('welcomeBg'))closeModal()});
 $('prev').onclick=()=>{stop();go(null,mode==='free'?0:Math.max(0,step-1))};
 $('next').onclick=()=>{stop();if(mode==='free')go(null,0);else adv()};
-$('play').onclick=()=>{if(timer){stop();render();return}if(mode==='free'||step===st.steps.length-1)go(null,0);timer=setInterval(adv,3500);render()};
+$('play').onclick=()=>{if(timer){stop();render();return}startAuto()};
 $('reset').onclick=()=>{stop();go(null,0)};
 $('lvi').onclick=()=>{L='vi';render()};$('len').onclick=()=>{L='en';render()};
-document.addEventListener('keydown',e=>{if(view!=='proto'||e.target.closest('input,textarea,button'))return;if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('welcomeBg').hidden){closeModal();return}
+ if(!$('welcomeBg').hidden||e.target.closest('input,textarea,button,a'))return;
+ if(e.code==='Space'){e.preventDefault();$('play').click()}else if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click()
+});
 go('tier1',0);
 }
 </script>
