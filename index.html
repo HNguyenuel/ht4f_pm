@@ -412,7 +412,7 @@ function art(id,w){const p=P[id];const s=w;let g;
 
 /* ---------- engine ---------- */
 function init(planner,pool){
- const s={planner,scr:'pdp',open:false,sheet:false,toast:null,qty:1,vr:'100ml',items:[],dismiss:0,placed:null,savedLater:false,pool:[],ev:[]};
+ const s={planner,scr:'pdp',open:false,coOpen:false,sheet:false,buyNow:false,toast:null,qty:1,vr:'100ml',items:[],dismiss:0,placed:null,savedLater:false,pool:[],ev:[]};
  if(pool==='empty'){s.pool=['bag','son','msay','serum']}
  else if(pool==='tier2'){s.items=[{id:'st',sel:false,q:1}];s.pool=['bag','son','msay','serum']}
  else{s.items=[{id:'st',sel:false,q:1}];s.pool=['kcn','btt','bag','son','msay','serum']}
@@ -465,23 +465,26 @@ function cands(s){
 }
 
 const A={
- sheet(s){s.sheet=true;s.toast=null},
- close(s){s.sheet=false},
+ sheet(s){s.sheet=true;s.buyNow=false;s.toast=null},
+ buynow(s){s.sheet=true;s.buyNow=true;s.toast=null},
+ close(s){s.sheet=false;s.buyNow=false},
  vr(s,x){s.vr=x},sq(s,d){s.qty=Math.max(1,s.qty+d)},
- add(s){s.sheet=false;const it=s.items.find(x=>x.id==='srm');if(it){it.q+=s.qty;it.sel=true}else s.items.unshift({id:'srm',sel:true,q:s.qty});s.toast=N('Added to Shopping Cart','Đã thêm vào Giỏ hàng')},
- cart(s){s.scr='cart';s.toast=null;const r=cands(s);if(s.planner&&r.show.length)log(s,'planner_view',N(`Collapsed Real-Need bar shown (${r.show.length} eligible items)`,`Hiện thanh thu gọn (${r.show.length} món phù hợp)`))},
- sug(s,id){const it=s.items.find(x=>x.id===id);if(it)it.sel=true;else s.items.push({id,sel:true,q:1,sg:true});const c=calc(s);log(s,'planner_item_added',N(`${t(P[id].n)} · Cart ${v(c.sub)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`${t(P[id].n)} · Giỏ ${v(c.sub)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`))},
+ add(s){const goCo=s.buyNow;s.sheet=false;s.buyNow=false;const it=s.items.find(x=>x.id==='srm');if(it){it.q+=s.qty;it.sel=true}else s.items.unshift({id:'srm',sel:true,q:s.qty});if(goCo){A.co(s);return}s.toast=N('Added to Shopping Cart','Đã thêm vào Giỏ hàng')},
+ cart(s){s.scr='cart';s.coOpen=false;s.toast=null;const r=cands(s);if(s.planner&&r.show.length)log(s,'planner_view',N(`Sticky Cart Real-Need bar shown (${r.show.length} eligible items)`,`Hiện thanh ghim tại Giỏ (${r.show.length} món phù hợp)`))},
+ sug(s,id){const it=s.items.find(x=>x.id===id);if(it)it.sel=true;else s.items.push({id,sel:true,q:1,sg:true});s.open=false;s.coOpen=false;const c=calc(s);const evName=s.scr==='co'?'checkout_planner_item_added':'planner_item_added';log(s,evName,N(`${t(P[id].n)} · ${s.scr==='co'?'Checkout':'Cart'} ${v(c.sub)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`${t(P[id].n)} · ${s.scr==='co'?'Thanh toán':'Giỏ'} ${v(c.sub)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`))},
  rm(s,id){const i=s.items.findIndex(x=>x.id===id);if(i<0)return;if(P[id].src==='cart')s.items[i].sel=false;else s.items.splice(i,1);const c=calc(s);if(s.planner)log(s,'planner_item_removed',N(`1-tap Undo · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`Hoàn tác 1 chạm · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`))},
  tog(s,id){const it=s.items.find(x=>x.id===id);it.sel=!it.sel},
  all(s){const on=!s.items.every(x=>x.sel);s.items.forEach(x=>x.sel=on)},
  q(s,id,d){const it=s.items.find(x=>x.id===id);it.q=Math.max(1,it.q+d)},
- open(s){s.open=true;log(s,'planner_expanded',N(`Shopper tapped to view ${cands(s).show.length} needed items`,`Người mua tự mở ${cands(s).show.length} món cần`))},
+ open(s){s.open=true;log(s,'planner_expanded',N(`Shopper tapped Cart bar (${cands(s).show.length} needed items)`,`Người mua mở khay Giỏ (${cands(s).show.length} món cần)`))},
  fold(s){s.open=false},
- dis(s){s.dismiss++;s.open=false;log(s,'planner_dismissed',N(s.dismiss>=2?'Dismissed 2x → muted for 7 days':'Dismissed once (2x hides 7 days)',s.dismiss>=2?'Đóng 2 lần → ẩn 7 ngày':'Đóng 1 lần (2 lần ẩn 7 ngày)'))},
+ coOpen(s){s.coOpen=true;log(s,'checkout_planner_expanded',N(`Shopper tapped Checkout safety net (${cands(s).show.length} needed items)`,`Người mua mở khay ở Thanh toán (${cands(s).show.length} món cần)`))},
+ coFold(s){s.coOpen=false},
+ dis(s){s.dismiss++;s.open=false;s.coOpen=false;log(s,'planner_dismissed',N(s.dismiss>=2?'Dismissed 2x → muted for 7 days':'Dismissed once (2x hides 7 days)',s.dismiss>=2?'Đóng 2 lần → ẩn 7 ngày':'Đóng 1 lần (2 lần ẩn 7 ngày)'))},
  save(s){s.savedLater=true;s.toast=N('Saved in cart for later — no pressure','Đã lưu mua sau — không hối thúc');log(s,'saved_for_later',N('Kept in cart without pressure','Giữ lại trong giỏ để mua sau'))},
- co(s){if(!calc(s).sub)return;s.scr='co';s.toast=null;const c=calc(s);log(s,'checkout_started',N(`Total ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`Tổng ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`))},
+ co(s){if(!calc(s).sub)return;s.scr='co';s.open=false;s.coOpen=false;s.toast=null;const c=calc(s);const r=cands(s);log(s,'checkout_started',N(`Total ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`,`Tổng ${v(c.total)} · Ship ${v(c.ship)} (${pc(c.ratio*100)}%)`));if(s.planner&&!c.free&&r.show.length&&s.dismiss<2)log(s,'checkout_planner_view',N(`Checkout safety-net bar shown (${r.show.length} eligible items)`,`Hiện thanh dự phòng tại Thanh toán (${r.show.length} món)`))},
  place(s){const c=calc(s);s.placed={total:c.total,saved:c.saved,ship:c.ship,ratio:c.ratio,n:c.n};s.scr='done';log(s,'order_placed',N(`Completed ${v(c.total)} · Saved ${v(c.saved)}`,`Hoàn tất ${v(c.total)} · Tiết kiệm ${v(c.saved)}`))},
- back(s){s.scr=s.scr==='co'?'cart':'pdp'},
+ back(s){s.scr=s.scr==='co'?'cart':'pdp';s.coOpen=false},
  leave(s){s.scr='leave'},lost(s){s.scr='lost'},home(s){s.scr='pdp'}
 };
 
@@ -496,7 +499,7 @@ const ST=[
   {B:s=>{A.add(s);A.cart(s)},A:s=>{A.add(s);A.cart(s)},k:N('Shopping Cart','Giỏ hàng'),h:N('Real-Need progress bar replaces filler anxiety','Thanh tiến độ nhu cầu thật thay áp lực mua thừa'),
    a:N('"₫104k item + ₫24k shipping = ₫128k?! Paying ₫24k just for delivery feels wasteful."','"Món 104k mà ship 24k thành 128k?! Trả 24k tiền ship thấy phí quá."'),
    b:N('"Free shipping with items you need — Add ₫96,000 from my rebuys, cart & wishlist. Let me tap See 3 ›!"','"Miễn phí ship từ món bạn cần — Thêm 96k từ đồ mua lại, giỏ & wishlist. Bấm Xem 3 › thử!"'),
-   why:N('Collapsed by default (zero pop-ups). Goal-gradient progress bar frames savings around items Thảo already wants.','Thu gọn mặc định (không pop-up). Thanh tiến độ định khung tiết kiệm quanh món Thảo thật sự cần.'),
+   why:N('Pinned sticky right above Check out so fast Cart users never miss it — plus a Checkout safety net if they tap Check out or Buy now early.','Ghim cố định ngay trên nút Mua hàng để khách đi nhanh không bỏ lỡ — kèm lớp dự phòng ngay tại Thanh toán nếu khách bỏ qua Giỏ.'),
    hA:'cartShip',hB:'planLine'},
   {B:s=>A.open(s),k:N('2-Tier Drawer','Khay 2 Tầng'),h:N('Strict order: 1. Repurchase → 2. Cart → 3. Wishlist','Thứ tự: 1. Mua lại → 2. Giỏ → 3. Wishlist'),
    a:N('"I don\'t want to scroll and add random filler items just to hit ₫200k…"','"Mình không muốn lướt mua đồ thừa chỉ để đủ 200k…"'),
@@ -610,7 +613,28 @@ const cbox=(on,a,id,lab)=>`<button class="cbw" data-a="${a}"${id?` data-id="${id
 
 let st,step=0,SA,SB,mode='guide',timer=null;
 const curS=()=>ver==='planner'?SB:SA;
-const H=(s,x)=>{if(mode!=='guide')return'';const d=st.steps[step];return s.planner?(d.hB===x?' hl':''):(d.hA===x?' hlg':'')};
+function H(s,x){
+ if(mode==='guide'){
+  const d=st.steps[step];
+  return s.planner?(d.hB===x?' hl':''):(d.hA===x?' hlg':'');
+ }
+ /* Manual / Free Play mode: ALWAYS keep the orange highlight box visible on the active Free-ship Planner UI! */
+ if(!s.planner)return '';
+ const {show,c}=cands(s);
+ if(s.scr==='pdp')return x==='pdpTotal'?' hl':'';
+ if(s.scr==='cart'){
+  if(c.free||(c.ratio<SHOCK&&c.sel.length>1))return x==='planUnlocked'?' hl':'';
+  if(show.length&&s.dismiss<2)return (!s.open)?(x==='planLine'?' hl':''):(x==='sug-'+show[0].id?' hl':'');
+  return '';
+ }
+ if(s.scr==='co'){
+  if(c.free||c.saved>0)return x==='coShip'?' hl':'';
+  if(show.length&&s.dismiss<2)return (!s.coOpen)?(x==='coPlanLine'?' hl':''):(x==='co-sug-'+show[0].id?' hl':'');
+  return x==='coShip'?' hl':'';
+ }
+ if(s.scr==='done')return x==='done'?' hl':'';
+ return '';
+}
 
 function pdp(s){
  const cnt=s.items.reduce((a,x)=>a+x.q,0);
@@ -625,17 +649,52 @@ function pdp(s){
  }
  h+=`<div class="line"><span class="grow">${t(N('Variant','Phân loại'))}: <span class="mut">100ml, 50ml</span></span>${chev}</div>
  <div class="card" style="display:flex;gap:9px;align-items:center"><div style="width:36px;height:36px;border-radius:50%;background:#FFE3D9;display:grid;place-items:center;font-weight:700;color:#C2410C;font-size:12px">GL</div><div style="flex:1"><div style="font-weight:500">${SHOPS.A.name}</div><div class="sm mut">${t(N('Active 5 min ago · HCMC','Online 5 phút trước · TP.HCM'))}</div></div><span style="border:1px solid #EE4D2D;color:#EE4D2D;font-size:11px;padding:3px 8px;border-radius:2px">${t(N('View Shop','Xem Shop'))}</span></div></div>
- <div class="btm"><button class="gbtn" aria-label="Chat">${I.chat}<span>Chat</span></button><button class="gbtn${H(s,'addBtn')}" data-a="sheet" aria-label="Add to cart">${I.cartT}<span>${t(N('Add to cart','Thêm giỏ'))}</span></button><button class="obtn" style="flex:1" data-a="sheet">${t(N('Buy now','Mua ngay'))}</button></div>`;
+ <div class="btm"><button class="gbtn" aria-label="Chat">${I.chat}<span>Chat</span></button><button class="gbtn${H(s,'addBtn')}" data-a="sheet" aria-label="Add to cart">${I.cartT}<span>${t(N('Add to cart','Thêm giỏ'))}</span></button><button class="obtn" style="flex:1" data-a="buynow">${t(N('Buy now','Mua ngay'))}</button></div>`;
  if(s.sheet)h+=`<div class="sheet"><div class="in"><div style="display:flex;gap:10px">${art('srm',74)}<div style="flex:1;align-self:end"><div class="or" style="font-size:17px;font-weight:600">${v(104)}</div><div class="sm mut">${t(N('Stock','Kho'))}: 128</div></div><button data-a="close" style="border:0;background:none;font-size:20px;color:#999;align-self:start;width:32px;height:32px" aria-label="Close">×</button></div>
   <div><div style="margin-bottom:5px">${t(N('Variant','Phân loại'))}</div><div style="display:flex;gap:6px">${['100ml','50ml'].map(x=>`<button class="chip${s.vr===x?' on':''}" data-a="vr" data-id="${x}">${x}</button>`).join('')}</div></div>
   <div class="row"><span>${t(N('Quantity','Số lượng'))}</span><span class="qty"><button data-a="sq" data-d="-1">−</button><span>${s.qty}</span><button data-a="sq" data-d="1">+</button></span></div>
-  <button class="obtn" data-a="add" style="border-radius:2px">${t(N('Add to Cart','Thêm vào Giỏ hàng'))}</button></div></div>`;
+  <button class="obtn" data-a="add" style="border-radius:2px">${s.buyNow?t(N('Buy Now','Mua ngay')):t(N('Add to Cart','Thêm vào Giỏ hàng'))}</button></div></div>`;
  if(s.toast)h+=`<div class="toast"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><div>${t(s.toast)}</div></div>`;
  return h;
 }
 
-function cart(s){
+/* Shared Free-ship Planner Drawer/Bar renderer (Sticky in Cart + Safety Net in Checkout) */
+function plannerBox(s,ctx){
  const {show,c}=cands(s);
+ if(!s.planner||!c.sub)return '';
+ const isCo=ctx==='co';
+ const prog=Math.min(100,Math.round((c.sub/TH)*100));
+ const hasT1=show.some(x=>x.tier===1);
+ if(c.free){
+  if(isCo)return '';
+  return `<div class="card${H(s,'planUnlocked')}" style="display:grid;gap:5px;border-bottom:1px solid #EEE;background:#F3FCF7"><span class="fs" style="font-weight:600;color:#147A4B">${I.truck} ${t(N(`Free shipping unlocked · Saved ${v(c.saved)}`,`Đã miễn phí ship · Tiết kiệm ${v(c.saved)}`))}</span><div class="pbar"><i style="width:100%"></i></div></div>`;
+ }
+ if(c.ratio<SHOCK && c.sel.length>1){
+  if(isCo)return '';
+  return `<div class="card${H(s,'planUnlocked')}" style="background:#F4F8FF;border-bottom:1px solid #D6E4FF;display:grid;gap:3px"><div class="row"><span style="font-weight:600;color:#1D4ED8">${t(N('₫0 extra shipping added','Không tốn thêm phí ship'))}</span><span class="ratio-pill ok">${t(N('Shared delivery','Gom vận chuyển'))}</span></div><div class="sm mut">${t(N(`2 items · Total shipping stays ${v(c.ship)}`,`2 món · Tổng phí ship giữ nguyên ${v(c.ship)}`))}</div></div>`;
+ }
+ if(!show.length||s.dismiss>=2)return '';
+ const promptTitle=isCo
+  ? (hasT1 ? t(N(`Save ${v(c.ship)} shipping with items you need`,`Tiết kiệm ${v(c.ship)} ship từ món bạn cần`)) : t(N('Save shipping with items you need','Tiết kiệm ship từ món bạn cần')))
+  : (hasT1 ? t(N('Free shipping with items you need','Miễn phí ship từ món bạn cần')) : t(N('Save shipping with items you need','Tiết kiệm ship từ món bạn cần')));
+ const promptSub=hasT1
+  ? t(N(`Add ${v(c.gap)} from your rebuys, cart & wishlist`,`Thêm ${v(c.gap)} từ đồ mua lại, giỏ & wishlist`))
+  : t(N('From your rebuys, cart & wishlist · ₫0 extra ship','Từ đồ mua lại, giỏ & wishlist · ₫0 ship thêm'));
+ const isOpen=isCo?s.coOpen:s.open;
+ const openAct=isCo?'coOpen':'open';
+ const foldAct=isCo?'coFold':'fold';
+ const lineKey=isCo?'coPlanLine':'planLine';
+ const sugPrefix=isCo?'co-sug-':'sug-';
+ if(!isOpen){
+  return `<button class="card plan${H(s,lineKey)}" data-a="${openAct}" style="text-align:left;display:grid;gap:4px;width:100%;border-left:0;border-right:0;border-top:1px solid #FFD8CC;border-bottom:1px solid #FFD8CC;padding:9px 11px"><div class="row" style="width:100%"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><span class="sm or" style="font-weight:700;white-space:nowrap">${t(N(`See ${show.length}`,`Xem ${show.length}`))} ›</span></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</button>`;
+ }
+ return `<div class="card" style="display:grid;gap:6px;border-top:1.5px solid #FFD8CC;border-bottom:1px solid #EEE;background:#FFFBF9;${isCo?'':'max-height:252px;overflow-y:auto'}"><div style="display:grid;gap:3px"><div class="row"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><button class="lnk" data-a="${foldAct}" style="color:#EE4D2D;font-weight:600">${t(N('Hide','Ẩn'))}</button></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</div>`+
+  show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,sugPrefix+x.id)}">${art(x.id,40)}<div style="flex:1;display:grid;gap:2px"><div style="font-weight:600;line-height:1.18;color:#111827">${t(p.n)}</div><div style="display:flex;align-items:center;gap:5px"><span style="font-weight:700;color:#EE4D2D">${v(p.p)}</span><span class="var" style="background:#F1F5F9;color:#334155;font-weight:600">${t(SRC[p.src])}</span></div><div><span class="tier ${x.tier===1?'t1':'t2'}">${t(x.badge)}</span></div></div><button class="addb" data-a="sug" data-id="${x.id}">+ ${t(N('Add','Thêm'))}</button></div>`}).join('')+
+  `<div class="lnkrow"><button class="lnk" data-a="save">${t(N('Save for later','Lưu mua sau'))}</button><button class="lnk" data-a="dis">${t(N('Not needed','Không cần nữa'))}</button></div></div>`;
+}
+
+function cart(s){
+ const {c}=cands(s);
  const g={}; s.items.forEach(x=>{(g[P[x.id].s]=g[P[x.id].s]||[]).push(x)});
  const allOn=s.items.length&&s.items.every(x=>x.sel);
  let h=`<div class="nav"><button class="ib" data-a="back" aria-label="Back">${I.back}</button><h3>${t(N('Shopping Cart','Giỏ hàng'))} (${s.items.length})</h3><span class="sm" style="padding-right:8px">${t(N('Edit','Sửa'))}</span></div><div class="body">`;
@@ -651,31 +710,9 @@ function cart(s){
   `<div class="fs" style="padding:7px 10px;border-top:1px solid #F2F2F2">${I.truck}<span>${shipTxt}</span></div></div>`;
  });
 
- if(s.planner&&c.sub){
-  const prog=Math.min(100,Math.round((c.sub/TH)*100));
-  const hasT1=show.some(x=>x.tier===1);
-  if(c.free){
-   h+=`<div class="card" style="display:grid;gap:5px"><span class="fs" style="font-weight:600">${I.truck} ${t(N(`Free shipping unlocked · Saved ${v(c.saved)}`,`Đã miễn phí ship · Tiết kiệm ${v(c.saved)}`))}</span><div class="pbar"><i style="width:100%"></i></div></div>`;
-  }else if(c.ratio<SHOCK && c.sel.length>1){
-   h+=`<div class="card" style="background:#F4F8FF;border:1px solid #D6E4FF;display:grid;gap:3px"><div class="row"><span style="font-weight:600;color:#1D4ED8">${t(N('₫0 extra shipping added','Không tốn thêm phí ship'))}</span><span class="ratio-pill ok">${t(N('Shared delivery','Gom vận chuyển'))}</span></div><div class="sm mut">${t(N(`2 items · Total shipping stays ${v(c.ship)}`,`2 món · Tổng phí ship giữ nguyên ${v(c.ship)}`))}</div></div>`;
-  }else if(show.length&&s.dismiss<2){
-   const promptTitle=hasT1
-    ? t(N('Free shipping with items you need','Miễn phí ship từ món bạn cần'))
-    : t(N('Save shipping with items you need','Tiết kiệm ship từ món bạn cần'));
-   const promptSub=hasT1
-    ? t(N(`Add ${v(c.gap)} from your rebuys, cart & wishlist`,`Thêm ${v(c.gap)} từ đồ mua lại, giỏ & wishlist`))
-    : t(N('From your rebuys, cart & wishlist · ₫0 extra ship','Từ đồ mua lại, giỏ & wishlist · ₫0 ship thêm'));
-   if(!s.open){
-    h+=`<button class="card plan${H(s,'planLine')}" data-a="open" style="text-align:left;display:grid;gap:5px;width:100%"><div class="row" style="width:100%"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><span class="sm or" style="font-weight:700;white-space:nowrap">${t(N(`See ${show.length}`,`Xem ${show.length}`))} ›</span></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</button>`;
-   }else{
-    h+=`<div class="card" style="display:grid;gap:7px;border:1px solid #FFD8CC"><div style="display:grid;gap:4px"><div class="row"><span style="display:flex;align-items:center;gap:5px;font-weight:700;color:#0D2146">${I.truck}${promptTitle}</span><button class="lnk" data-a="fold" style="color:#EE4D2D;font-weight:600">${t(N('Hide','Ẩn'))}</button></div><div class="sm mut">${promptSub}</div>${hasT1?`<div class="pbar"><i style="width:${prog}%"></i></div>`:''}</div>`+
-     show.map(x=>{const p=P[x.id];return `<div class="sug${H(s,'sug-'+x.id)}">${art(x.id,42)}<div style="flex:1;display:grid;gap:2px"><div style="font-weight:600;line-height:1.2;color:#111827">${t(p.n)}</div><div style="display:flex;align-items:center;gap:5px"><span style="font-weight:700;color:#EE4D2D">${v(p.p)}</span><span class="var" style="background:#F1F5F9;color:#334155;font-weight:600">${t(SRC[p.src])}</span></div><div><span class="tier ${x.tier===1?'t1':'t2'}">${t(x.badge)}</span></div></div><button class="addb" data-a="sug" data-id="${x.id}">+ ${t(N('Add','Thêm'))}</button></div>`}).join('')+
-     `<div class="lnkrow"><button class="lnk" data-a="save">${t(N('Save for later','Lưu mua sau'))}</button><button class="lnk" data-a="dis">${t(N('Not needed','Không cần nữa'))}</button></div></div>`;
-   }
-  }
- }
-
- h+=`</div><div style="flex:none;background:#fff;border-top:1px solid #EEE">
+ /* Pinned bottom footer stack: Sticky Free-ship Planner ALWAYS above Shopee Voucher & Check out so fast users never miss it! */
+ h+=`</div><div style="flex:none;background:#fff;border-top:1px solid #EEE;box-shadow:0 -4px 12px rgba(0,0,0,.04)">
+  ${plannerBox(s,'cart')}
   <div class="line" style="border-top:0;padding:7px 10px">${I.tkt}<span class="grow">Shopee Voucher</span><span class="sm mut">${t(N('Select code','Chọn mã'))}</span>${chev}</div>
   <div class="${H(s,'cartShip')}${H(s,'cartFoot')}" style="display:flex;align-items:center;border-top:1px solid #F2F2F2;min-height:52px">${cbox(allOn,'all',null,'All')}<span style="font-size:11.5px">${t(N('All','Tất cả'))}</span><div style="flex:1;text-align:right;padding-right:8px"><div style="font-size:12.5px">${t(N('Total','Tổng'))} <span class="or" style="font-size:15px;font-weight:700">${v(c.total)}</span></div><div class="sm" style="${c.free?'color:#147A4B;font-weight:600':'color:#757575'}">${c.sub?(c.free?t(N(`Free shipping · Saved ${v(c.saved)}`,`Miễn ship · Tiết kiệm ${v(c.saved)}`)):t(N(`Incl. ${v(c.ship)} shipping`,`Gồm ${v(c.ship)} phí ship`))):''}</div></div>
   <button class="obtn${H(s,'buyBtn')}" style="min-height:52px;padding:0 12px;${c.sub?'':'opacity:.5'}" data-a="co">${t(N('Check out','Mua hàng'))} (${c.n})</button></div></div>`;
@@ -690,10 +727,12 @@ function co(s){
  c.shops.forEach(sk=>{
   const its=c.sel.filter(x=>P[x.id].s===sk),shInfo=c.shopShip[sk];
   h+=`<div class="card" style="padding:0"><div style="display:flex;gap:5px;align-items:center;padding:8px 10px;font-weight:500">${I.shop}${SHOPS[sk].name}</div>`+
-  its.map(x=>`<div style="display:flex;gap:8px;padding:7px 10px;background:#FAFAFA">${art(x.id,44)}<div style="flex:1"><div style="font-weight:500">${t(P[x.id].n)}</div><div class="sm mut">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))}</div><div class="row"><span>${v(P[x.id].p)}</span><span class="mut">x${x.q}</span></div></div></div>`).join('')+
+  its.map(x=>`<div style="display:flex;gap:8px;padding:7px 10px;background:#FAFAFA">${art(x.id,44)}<div style="flex:1"><div style="font-weight:500">${t(P[x.id].n)}</div><div class="sm mut">${x.id==='srm'?s.vr:t(N('Default','Mặc định'))}</div><div class="row"><span>${v(P[x.id].p)}</span><span class="mut">x${x.q}</span></div>${x.sg?`<button style="border:0;background:none;color:#64748B;font-size:11px;padding:2px 0 0" data-a="rm" data-id="${x.id}">↺ ${t(N('Undo / remove','Hoàn tác / bỏ'))}</button>`:''}</div></div>`).join('')+
   `<div class="line${H(s,'coShip')}" style="background:#F4FBFA;align-items:flex-start;flex-direction:column;gap:2px"><div class="row" style="width:100%"><span style="color:#26AA99">${t(N('Shipping option','Vận chuyển'))}</span><span class="sm" style="color:#26AA99">${t(N('Standard','Nhanh'))}</span></div><div class="row" style="width:100%"><span class="sm mut">${t(N('Dec 15 - 17','15 - 17 Th12'))}</span><span>${shInfo.free?`<span class="strike">${v(shInfo.rawFee)}</span><span class="or">₫0</span>`:v(shInfo.netFee)}</span></div>${shInfo.free?`<div class="fs">${I.truck}${shInfo.xtra?t(N('Freeship Xtra applied (₫0)','Áp dụng Freeship Xtra (₫0)')):t(N('Free shipping: reached ₫200,000','Miễn phí ship: đủ ₫200.000'))}</div>`:''}</div>
   <div class="line" style="justify-content:flex-end;padding:7px 10px">${t(N(`Subtotal (${its.reduce((a,x)=>a+x.q,0)} items):`,`Tổng shop (${its.reduce((a,x)=>a+x.q,0)} món):`))} <span class="or" style="font-weight:600">${v(shInfo.sub+shInfo.netFee)}</span></div></div>`;
  });
+ /* Checkout Safety Net: catches fast shoppers who skipped Cart or tapped Buy Now and are still paying shipping */
+ h+=plannerBox(s,'co');
  h+=`<div class="line" style="padding:8px 10px">${I.cash}<span class="grow">${t(N('Payment','Thanh toán'))}</span><span class="sm">${t(N('Cash on delivery','COD'))}</span>${chev}</div>
  <div class="card" style="display:grid;gap:5px"><div class="row"><b style="font-weight:600">${t(N('Payment details','Chi tiết thanh toán'))}</b>${c.free?`<span class="ratio-pill free">${t(N('Saved '+v(c.saved),'Tiết kiệm '+v(c.saved)))}</span>`:(c.saved?`<span class="ratio-pill ok">${t(N('₫0 extra ship','₫0 ship thêm'))}</span>`:'')}</div>
  <div class="row sm"><span class="mut">${t(N('Merchandise','Tiền hàng'))}</span><span>${v(c.sub)}</span></div>
@@ -817,11 +856,18 @@ function render(){
   const active=i===step,done=i<step,last=i===st.steps.length-1;
   let body='';
   if(active){
-   const qTxt=isToday?t(d.a):t(d.b);
+   const curC=calc(curS()),curShow=cands(curS()).show;
+   const coNet=mode==='free'&&!isToday&&curS().scr==='co'&&!curC.free&&curShow.length>0&&curS().dismiss<2;
+   const qTxt=coNet
+    ? t(N('"Rushed past Cart — Checkout safety net catches me right before Place Order: Save ₫24,000 shipping with items I already need!"','"Lỡ bỏ qua ở Giỏ — thanh dự phòng tại Thanh toán nhắc gọn ngay trước khi Đặt hàng: Tiết kiệm ₫24.000 ship từ món mình cần!"'))
+    : (isToday?t(d.a):t(d.b));
+   const whyTxt=coNet
+    ? t(N('Dual-surface safety net catches fast Cart shoppers & Buy Now users right inside Checkout — +Add updates shipping to ₫0 live without leaving Checkout.','Lớp dự phòng kép bắt kịp khách đi nhanh qua Giỏ hoặc bấm Mua ngay — bấm +Thêm cập nhật phí ship về ₫0 trực tiếp ngay tại Thanh toán.'))
+    : t(d.why);
    const whoLab=isToday?t(N('Thảo (20) · Shopee Today','Thảo (20) · Shopee hôm nay')):t(N('Thảo (20) · With Free-ship Planner','Thảo (20) · Có Free-ship Planner'));
    body=`<div class="t-body">
     <div class="t-quote${isToday?' today':''}"><div class="t-av">T</div><div><small>${whoLab}</small><p>${qTxt}</p></div></div>
-    <div class="t-why"><strong>${t(N('PM Note:','Góc nhìn PM:'))}</strong><span>${t(d.why)}</span></div>
+    <div class="t-why"><strong>${t(N('PM Note:','Góc nhìn PM:'))}</strong><span>${whyTxt}</span></div>
     ${last?`<div class="t-res"><div class="rc a"><small>${t(N('Shopee Today','Shopee hôm nay'))}</small><b>${t(st.res.a)}</b></div><div class="rc b"><small>${t(N('Free-ship Planner','Free-ship Planner'))}</small><b>${t(st.res.b)}</b></div></div>`:''}
    </div>`;
   }
@@ -884,15 +930,23 @@ if('IntersectionObserver' in window){
 
 function stop(){clearInterval(timer);timer=null}
 function adv(){if(mode==='free'||step>=st.steps.length-1){stop();render();return}step++;build();render();if(step===st.steps.length-1){stop();render()}}
+function syncStepFromScreen(S){
+ const last=st.steps.length-1;
+ if(S.scr==='pdp')step=0;
+ else if(S.scr==='cart')step=(S.open&&last>=4)?2:1;
+ else if(S.scr==='co')step=Math.max(0,last-1);
+ else if(S.scr==='done'||S.scr==='lost')step=last;
+}
 function onTap(e){
  const b=e.target.closest('[data-a]');if(!b)return;
  const S=curS(),a=b.dataset.a,id=b.dataset.id;
  if(a==='restart'){stop();go(null,0);return}
  if(mode==='guide'){mode='free';stop()}
  if(a==='q')A.q(S,id,+b.dataset.d);else if(a==='sq')A.sq(S,+b.dataset.d);else if(id)A[a](S,id);else A[a](S);
+ syncStepFromScreen(S);
  if(a==='add'||a==='save')setTimeout(()=>{S.toast=null;render()},1500);
  render();
- if(a==='open'){const bd=$('scr').querySelector('.body');if(bd)bd.scrollTop=bd.scrollHeight;}
+ if(a==='coOpen'){const el=$('scr').querySelector('.sug');if(el)el.scrollIntoView({block:'nearest'})}
 }
 
 $('scr').addEventListener('click',onTap);
